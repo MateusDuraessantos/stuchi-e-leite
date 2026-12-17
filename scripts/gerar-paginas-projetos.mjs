@@ -85,7 +85,7 @@ const paginaDoProjeto = (projeto, slug) => {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE}/` },
-      { '@type': 'ListItem', position: 2, name: 'Projetos', item: `${SITE}/projetos.html` },
+      { '@type': 'ListItem', position: 2, name: 'Projetos', item: `${SITE}/projetos` },
       { '@type': 'ListItem', position: 3, name: projeto.title, item: url },
     ],
   }
@@ -124,7 +124,7 @@ for (const pasta of fs.readdirSync(pastaProjetos)) {
 }
 
 const slugsUsados = new Map()
-const urlsSitemap = [`${SITE}/`, `${SITE}/projetos.html`, `${SITE}/publicacoes.html`]
+const urlsSitemap = [`${SITE}/`, `${SITE}/projetos`, `${SITE}/publicacoes`]
 
 for (const projeto of data_projetos) {
   if (!projeto.title?.trim() || !projeto.imagesPaths?.length) {

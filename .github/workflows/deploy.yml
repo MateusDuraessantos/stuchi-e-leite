@@ -1,0 +1,54 @@
+# Publica o site no Firebase Hosting (https://www.stuchileite.com).
+#
+# Roda sozinho a cada push na branch main e também pode ser disparado à mão
+# em GitHub > Actions > "Deploy no Firebase Hosting" > "Run workflow".
+#
+# Precisa do secret FIREBASE_SERVICE_ACCOUNT_STUCHILEITE_WEBSITE no repositório
+# (JSON de uma conta de serviço do projeto stuchileite-website). Veja o readme.md.
+
+name: Deploy no Firebase Hosting
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Um deploy por vez; se chegar outro push no meio, ele espera o atual terminar.
+concurrency:
+  group: deploy-producao
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Instalar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Recria public/projetos/<slug>/index.html e o sitemap.xml a partir do data_projects.js,
+      # para o site publicado nunca ficar desatualizado em relação aos dados.
+      - name: Gerar páginas dos projetos
+        run: node scripts/gerar-paginas-projetos.mjs
+
+      - name: Conferir se as páginas geradas estavam commitadas
+        run: |
+          if [ -n "$(git status --porcelain public)" ]; then
+            echo "::warning::As páginas geradas no repositório estavam desatualizadas (o deploy usa as recém-geradas). Rode 'node scripts/gerar-paginas-projetos.mjs' e commite o resultado."
+            git status --short public
+          fi
+
+      - name: Publicar no Firebase Hosting
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_STUCHILEITE_WEBSITE }}
+          projectId: stuchileite-website
+          channelId: live

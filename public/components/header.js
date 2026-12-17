@@ -23,8 +23,8 @@ export const addHeader = () => {
           <a class="header__link" data-ancor="sobre" href="/#sobre" closable="true">Sobre</a>
           <a class="header__link" data-ancor="contato" href="/#contato" closable="true">Contato</a>
           <hr>
-          <a class="header__link" data-ancor="projetos" href="/projetos.html">Projetos</a>
-          <a class="header__link" data-ancor="publicacoes" href="/publicacoes.html">Publicações</a>
+          <a class="header__link" data-ancor="projetos" href="/projetos">Projetos</a>
+          <a class="header__link" data-ancor="publicacoes" href="/publicacoes">Publicações</a>
         </nav>
         <div class="header__redes">
           <a class="header__a" href="${links.urlInstagram}" target="_blank"><img src="/assets/icons/insta.svg"  alt="Instagram"></a>

@@ -95,25 +95,34 @@ Procedimento recomendado:
 
 ## 🔥 Deploy e hospedagem
 
-Este projeto está hospedado utilizando [🔥Firebase Hosting](https://firebase.google.com/docs/hosting) <br>
+Este projeto está hospedado no [🔥Firebase Hosting](https://firebase.google.com/docs/hosting) (projeto `stuchileite-website`). A configuração fica em `firebase.json` e `.firebaserc`, na raiz do repositório.
 
-Para atualizar o projeto online usando Firebase Hosting, siga estes passos:
+Somente a pasta `public` é publicada. Os arquivos do site ficam dentro dela; o resto (scripts, readme, configurações) fica fora e não vai ao ar.
 
-  1. **Certifique-se de que o Firebase CLI está instalado**
+### Deploy automático (GitHub Actions)
+
+Todo push na branch `main` publica o site sozinho, pelo workflow `.github/workflows/deploy.yml`. Ele:
+
+  1. baixa o código;
+  2. roda `node scripts/gerar-paginas-projetos.mjs` (se as páginas commitadas estiverem desatualizadas, avisa no log, mas publica as recém-geradas);
+  3. publica a pasta `public` no Firebase Hosting.
+
+Para publicar sem fazer push, vá em **GitHub > Actions > "Deploy no Firebase Hosting" > Run workflow**.
+O andamento e os erros de cada deploy aparecem na aba **Actions** do repositório.
+
+**Configuração (uma vez só):** o workflow precisa do secret `FIREBASE_SERVICE_ACCOUNT_STUCHILEITE_WEBSITE`, com o JSON de uma conta de serviço do Firebase.
+
+  - Jeito mais fácil: na raiz do repositório, rode `firebase init hosting:github`, informe o repositório `MateusDuraessantos/stuchi-e-leite` e deixe o CLI criar a conta de serviço e o secret. Quando ele perguntar se quer criar workflows, responda **não** (o workflow já existe).
+  - Jeito manual: no [Google Cloud Console](https://console.cloud.google.com/iam-admin/serviceaccounts?project=stuchileite-website), crie uma conta de serviço com o papel **Firebase Hosting Admin**, gere uma chave JSON e cole o conteúdo inteiro em **GitHub > Settings > Secrets and variables > Actions > New repository secret**, com o nome `FIREBASE_SERVICE_ACCOUNT_STUCHILEITE_WEBSITE`.
+
+### Deploy manual (pelo computador)
+
+  1. Instale o Firebase CLI e faça login (uma vez só):
      ```bash
-      npm install -g firebase-tools
-
-  3. **Faça login na conta Firebase** <br>
-      ```bash
-      firebase login
-
-  4. **Atualize seu projeto local** <br>
-     Faça todas as alterações necessárias localmente (HTML, CSS, JS ou imagens) e salve.
-     Se mexeu em projetos, rode antes `node scripts/gerar-paginas-projetos.mjs` (veja a seção de manutenção).
-
-  5. **Faça o deploy do projeto atualizado** <br>
-      ```bash
-      firebase deploy
-
-  6. **Verifique online** <br>
-     Após a conclusão do deploy, acesse a URL do Firebase Hosting para confirmar que as atualizações estão publicadas.
+     npm install -g firebase-tools
+     firebase login
+     ```
+  2. Se mexeu em projetos, gere as páginas: `node scripts/gerar-paginas-projetos.mjs`
+  3. Para testar localmente como no Firebase: `firebase emulators:start --only hosting` (abre em http://127.0.0.1:5000)
+  4. Publique: `firebase deploy --only hosting`
+  5. Confira em https://www.stuchileite.com

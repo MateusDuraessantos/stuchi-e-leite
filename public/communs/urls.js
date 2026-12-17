@@ -3,7 +3,7 @@ import { projectPath, slugify } from './slug.js'
 
 const tituloPaginaProjetos = 'STUCHI & LEITE - Projetos'
 
-// /projetos.html e as páginas de cada projeto (/projetos/<slug>/)
+// /projetos e as páginas de cada projeto (/projetos/<slug>/)
 const estaEmProjetos = () => location.pathname.startsWith('/projetos')
 const estaEmPublicacoes = () => location.pathname.includes('publicacoes')
 
@@ -44,7 +44,7 @@ export const updateUrlOnOpenPopup = (selectedProject) => {
 
 export const resetUrlOnClosePopup = () => {
   if (estaEmProjetos()) {
-    history.replaceState(null, '', '/projetos.html')
+    history.replaceState(null, '', '/projetos')
     document.title = tituloPaginaProjetos
     return
   }
