@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<!-- Página gerada por scripts/gerar-paginas-projetos.mjs. Não edite este arquivo: edite public/projetos.html ou public/datas/data_projects.js e rode o script de novo. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PIU do Novo Entreposto de São Paulo | STUCHI &amp; LEITE</title>
+  <link rel="icon" href="/assets/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style/global.css">
+  <script type="module" src="/main.js"></script>
+
+  <meta name="description" content="O metabolismo urbano da cidade de São Paulo opera de forma disfuncional na maior parte de seu território, com um modelo do século 20 e uma dinâmica do…">
+  <link rel="canonical" href="https://www.stuchileite.com/projetos/piu-do-novo-entreposto-de-sao-paulo/">
+  <meta property="og:title" content="PIU do Novo Entreposto de São Paulo | STUCHI &amp; LEITE">
+  <meta property="og:description" content="O metabolismo urbano da cidade de São Paulo opera de forma disfuncional na maior parte de seu território, com um modelo do século 20 e uma dinâmica do…">
+  <meta property="og:image" content="https://www.stuchileite.com/assets/projetos/urb_19_piu_nesp/fig_01_piu_nesp.jpg">
+  <meta property="og:url" content="https://www.stuchileite.com/projetos/piu-do-novo-entreposto-de-sao-paulo/">
+  <meta property="og:site_name" content="stuchileite">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://www.stuchileite.com/"},{"@type":"ListItem","position":2,"name":"Projetos","item":"https://www.stuchileite.com/projetos.html"},{"@type":"ListItem","position":3,"name":"PIU do Novo Entreposto de São Paulo","item":"https://www.stuchileite.com/projetos/piu-do-novo-entreposto-de-sao-paulo/"}]}</script>
+</head>
+
+<style>
+#body-scroll {
+  height: calc(100vh - 178px) !important; 
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 20vw;
+  grid-auto-flow: dense;
+  height: 100%;
+  margin: auto;
+  width: calc(100% - 200px);
+}
+.grid__btn {
+  display: block;
+  position: relative;
+  color: inherit;
+  cursor: pointer;
+  overflow: hidden;
+  margin-bottom: 14px;
+  -webkit-tap-highlight-color: transparent;
+}
+.grid__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: top;
+}
+.grid--col1 {
+  grid-column: span 1;
+  grid-row: span 2;
+}
+.grid--col2 {
+  grid-column: span 2;
+}
+.grid--col3 {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+/* filter */
+.filter {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  background: white;
+}
+.filter__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(100% - 200px);
+  padding-bottom: 12px;
+  margin: 22px 0 34px 0;
+  padding-right: 10px;
+}
+.filter__buttons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.filter__btn {
+  position: relative;
+  font-weight: 400;
+  font-size: 16px;
+  transition: .3s;
+  color: black;
+  -webkit-tap-highlight-color: transparent;
+}
+.filter__btn::before {
+  content: '';
+  position: absolute;
+  top: calc(100% - 1px);
+  transition: .3s;
+  width: 100%;
+  border-bottom: 2px solid transparent;
+}
+[activeFilter].filter__btn {
+  color: var(--vermelho_00) !important;
+} 
+[activeFilter].filter__btn::before {
+  content: '';
+  position: absolute;
+  top: calc(100% - 1px);
+  width: 100%;
+  border-bottom: 2px solid var(--vermelho_00);
+}
+.filter__btn:hover {
+  color: var(--vermelho_00);
+  transition: .3s;
+}
+.filter__text {
+  border: 1px solid black;
+  height: 30px;
+  padding: 0 14px;
+  width: 240px;
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 0;
+}
+@media screen and (min-width: 1400px) {
+  .grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+@media screen and (max-width: 1000px) {
+  .grid__img {
+    height: calc(100% - 28px);
+  }
+  .filter {
+    top: 50px;
+  }
+  .filter {
+    height: auto;
+  }
+  .filter__container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0;
+    padding-bottom: 12px;
+    width: calc(100% - 20px);
+    margin: 0;
+  }
+  .grid {
+    width: calc(100% - 20px);
+    display: flex;
+    flex-direction: column;
+  }
+  .filter__btn {
+    font-size: 14px;
+  }
+}
+</style>
+
+<body>
+  <div class="filter">
+    <div class="filter__container">
+      <div class="filter__buttons">
+        <button class="filter__btn" data-filter="todos" activeFilter>Todos</button>
+        <button class="filter__btn" data-filter="arquitetura">Arquitetura</button>
+        <button class="filter__btn" data-filter="urbanismo">Urbanismo</button>
+      </div>
+      <input class="filter__text" type="text" id="typeInput" placeholder="Pesquisar">
+    </div>
+  </div>
+
+  <div id="body-scroll">
+    <main>
+      <div class="grid g-gap" id="grid"></div>
+    </main>
+  </div>
+  <div class="popup slowFade--open" id="popupcontent" closable="true">
+    <div class="popup__content">
+      <button class="popup__close" closable="true" aria-label="Fechar popup">✕</button>
+      <div class="popup__container">
+        <h1 class="popup__title">PIU do Novo Entreposto de São Paulo</h1>
+
+        <details class="collapse collapse--mobile" open>
+          <summary class="collapse__summary"></summary>
+
+          <div class="collapse__content">
+            <div class="collapse__inner">
+              <div class="popup__descricao">
+      <strong>Local:</strong> São Paulo, SP.
+      <br>
+
+      <strong>Cliente:</strong> NESP
+      <br>
+      
+      <p>Primeiro PIU aprovado na cidade (SMDU, SP Urbanismo).</p>
+      <br>
+
+      <p>O NESP (Novo Entreposto de São Paulo) em Perus</p>
+      <br>
+      
+      <p>O metabolismo urbano da cidade de São Paulo opera de forma disfuncional na maior parte de seu território, com um modelo do século 20 e uma dinâmica do século 21.</p>
+      <br>
+      
+      <p>A rede logística e a cadeia de abastecimento alimentício da cidade são típicas deste grave descompasso, sintomatizado em uma enorme quantidade de caminhões que circulam pelo tecido urbano, aumentando os congestionamentos e poluindo bairros residenciais. Esta situação traz hoje prejuízos à própria logística de abastecimento e distribuição, com ineficiência e desperdício.</p>
+      <br>
+      
+      <p>A chegada do NESP à região de Perus é peça fundamental na engrenagem que constrói uma rara oportunidade estratégica de desenvolvimento urbano para a cidade.</p>
+      <br>
+      
+      <p>Perus, vetor noroeste de São Paulo, possui a vocação ideal para constituir-se no grande polo logístico da cidade e da Região Metropolitana, ao estar localizado nas bordas da cidade e junto à melhor rede de distribuição logística e de transporte de cargas do país: rodovias Bandeirantes e Anhanguera, Rodoanel, ferrovia, o futuro Ferroanel e ainda o potencial futuro aeroporto de Caieiras.</p>
+      <br>
+      
+      <p>Este polo logístico já faz parte do planejamento estratégico da Macrometrópole e da Região Metropolitana e foi sinalizado no novo PDE. Ou seja, a implementação do NESP em Perus é uma ação bem-vinda e consonante aos planos vigentes.</p>
+      <br>
+      
+      <p>O NESP, empreendimento totalmente privado e constituído por permissionários que operam no setor do abastecimento há décadas, propõe-se a ser o mais moderno e eficiente entreposto do país, com uma implantação gradativa e planejada - cresce enquanto a infraestrutura de suporte também se expande, configurando-se nas próximas décadas em um condomínio logístico de aproximadamente quatro milhões de metros quadrados.</p>
+      <br>
+      
+      <p>Com sua implementação, a região de Perus beneficia-se daquilo que é mais carente: empregos (estimativa de mais de 30 mil vagas qualificadas), em consonância com a estratégia apontada no PDE de levar oportunidades de trabalho às regiões periféricas predominantemente residenciais, cooperando na redução dos movimentos pendulares (residência-trabalho) que tanto afligem a população, especialmente a mais necessitada.</p>
+      <br>
+      
+      <p>Perus beneficia-se, também, com a preservação de grandes áreas verdes e doação de áreas institucionais por parte do grupo empreendedor, que somam mais de 700 mil metros quadrados, com claros benefícios socioambientais à população local. Haverá recuperação e preservação de áreas verdes, criação de parque público e área para receber futuros equipamentos públicos destinados à saúde e educação, demandas importantes da região.</p>
+      <br>
+      
+      <p>A cidade pode ser reinventada através de ações sistêmicas, táticas e estratégicas. O NESP vem ao encontro de demandas urgentes e integra-se a um conjunto de sinergias de caráter estrutural. Temos aqui um desejável projeto “ganha-ganha”.</p>
+      <br>
+
+      <p>São Paulo tem uma rara oportunidade de se reinventar em um de seus gargalos estruturais - a rede logística de abastecimento de alimentos - e requalificar uma região carente, Perus.</p>
+      <br>
+      
+      <p>Perus, inserida na região do Vale do rio Juqueri e da Serra da Cantareira, foi zona de passagem de tropas militares e importante entreposto de abastecimento (!) durante o período colonial e sob a vigência do Império, quando surgiram a atual Av. Raimundo Pereira de Magalhães, ou Estrada Velha de Campinas, e a Estrada São Paulo-Jundiaí. Faz parte do antigo caminho para a região de Campinas e Jundiaí. Atualmente a região é servida pela Linha 7 - Rubi - da CPTM, pelas Rodovias dos Bandeirantes e Anhanguera e pelo Rodoanel Mario Covas e possui o maior parque da cidade, o Parque Anhanguera.</p>
+      <br>
+      <p>Porém, a região de Perus foi ao longo das décadas se tornando receptáculo de destinações indesejáveis (lixão, cemitério de presos políticos, fábrica de cimento poluente).</p>
+      <br>
+      
+      <p>Neste sentido, a chegada do NESP é potencial boa nova para a região: oportunidade única de reverter tal tendência histórica e de reverter o status de bairro-dormitório, como uma das regiões periféricas da cidade com alguns dos piores indicadores econômico-sociais e de qualidade de vida (por exemplo, Perus possui um dos piores IDH da cidade, 0,772, estando na 83º posição dentre os 96 distritos da cidade; a renda domiciliar per capita é de aproximadamente R$ 1.014 - Subprefeitura).</p>
+      <br>
+      
+      <p>As externalidades positivas são relevantes:</p>
+      <br>
+      
+      <p>>   o maior benefício é justamente a maior demanda da região: geração de emprego e renda (mais de 30.000 vagas; empregos com maior renda);</p>
+      <p>>   trabalhar e morar perto (objetivo do PDE) - melhora a mobilidade e a qualidade de vida;</p>
+      <p>>   a localização foi estudada cuidadosamente - trata-se escolha adequada;</p>
+      <p>>   foi disputado por outras localidades mais ricas (Barueri, Suzano);</p>
+      <p>>   não deve haver transtornos à região: os caminhões terão acesso exclusivo pela Rodovia dos Bandeirantes e não circularão no bairro;</p>
+      <p>>   as atividades não são poluentes;</p>
+      <p>>   haverão centralidades internas com todos os serviços e facilidades aos trabalhadores do NESP;</p>
+      <p>>   promove sinergias para a vocação da região que vem se preparando recentemente para receber um grande polo logístico (p.ex.: Perus possui uma ETEC com ensino de logística).</p>
+      <br>
+      
+      <p>Assim, a implantação do NESP oferece a oportunidade de se fazer um turning point positivo na região com medidas compensatórias e estruturadas para que durante os próximos 50 anos os empreendedores consigam construir sustentadamente o entreposto e toda a cadeia produtiva associada. Haverá fases subsequentes para a implantação gradativa do empreendimento de forma planejada para que os impactos sejam bem absorvidos e trabalhados coordenadamente.</p>
+      <br>
+      
+      <p>Lembre-se ainda que há atualmente mais de 8.000 unidades habitacionais em projeto e licenciamento na Subprefeitura de Perus, além de outras ações privadas com suporte de planejamento público, garantindo que o futuro do planejamento qualificado terá o necessário cuidado.</p>
+      <br>
+      
+      <p>Ao pensar em desenvolvimento socioeconômico para os próximos 50 anos exige-se educação qualificada para o mesmo período, de forma a diferenciar o desenvolvimento da região em modelo distinto do que aquele que a deixou como depósito de várias atividades nocivas, como o lixo, por exemplo, não parecendo ser adequado que, após o enfrentamento do fechamento do aterro sanitário que já aconteceu (Aterro Bandeirantes), a região não fosse premiada com o planejamento de ações mais consistentes e de maior valor agregado. Ao se direcionar o investimento privado com este conteúdo para a região, a articulação entre os governos municipal, estadual e federal será fundamental para o sucesso desta construção coletiva.</p>
+      <br>
+      
+      <p>Talvez a questão não seja identificar o NESP como aquele empreendimento que resolverá os problemas de equipamentos públicos e abastecimento da região, mas sim considerar que seu papel, a logística, é o fundamental do Programa de Interesse Público, porque estratégico. Apesar de o NESP ser inteiramente privado e não poder se responsabilizar por todas as demandas públicas do seu entorno, este se responsabilizará por algumas, pois haverá destinação de áreas públicas, conforme os parâmetros desenvolvidos no PIU e assinalados no consequente decreto.</p>
+      <br>
+      
+      <p>Porém, a responsabilidade destes estudos é de apresentar as diversas questões envolvidas em empreendimento deste porte e endereça-las, aí inclusas as externalidades positivas e o endereçamento das medidas mitigatórias das eventuais negativas (objeto dos futuros estudos de impacto), assim como demonstrar o Programa de Interesse Público dentro do escopo do Termo de Referência para os Estudos Técnicos, previamente aprovado e cujo conteúdo se apresenta a seguir.</p>
+      <br>
+      
+      
+      <p>O PIU: Projeto de Intervenção Urbana</p>
+      <br>
+      
+      <p>Os Projetos de Intervenção Urbana (PIU) são os estudos técnicos necessários a promover o ordenamento e a reestruturação urbana em áreas subutilizadas e com potencial de transformação na cidade de São Paulo de acordo com o Marco Regulatório do Desenvolvimento Urbano municipal: trata-se do Artigo 136 do Plano Diretor Estratégico (PDE; Lei no. 16.050/2014). O Zoneamento (Lei Parcelamento, Uso e Ocupação do Solo - no. 16.402/16) em seu Artigo 15. Determina que as Zonas de Ocupação Especial (ZOE) (...) necessitem de disciplina especial de parcelamento, uso e ocupação do solo com elaboração de PIU, aprovado por decreto, observados os coeficientes de aproveitamento estabelecidos por Macroárea conforme Quadro 2A da Lei n. 16.050/16.</p>
+      <br>
+      
+      <p>Estando grande parte do território do Novo Entreposto de São Paulo (NESP) dentro de áreas de ZOE, configura-se a necessidade deste PIU (PIU - NESP).</p>
+      <br>
+      
+      <p>Estes estudos apresentam assim o programa de interesse público do NESP, inserido no âmbito do Termo de Referência para os Estudos Técnicos - aprovado pela Prefeitura de São Paulo, através da São Paulo Urbanismo e Secretaria de Desenvolvimento Urbano (SMDU) -, tendo ainda absorvido e direcionado contribuições da sociedade advindas da Consulta Pública e da Audiência Pública realizadas, além da constante interação com técnicos da Prefeitura.</p>
+      <br>
+      
+      <p>O objetivo do PIU-NESP é subsidiar a Prefeitura a determinar os parâmetros urbanísticos em ZOE.</p>
+      <br>
+      
+      <p>Em fase anterior foi apresentado o Diagnóstico da área objeto da intervenção, com caracterização dos seus aspectos sócio-territoriais e ambientais e agora estes estudos apresentam, baseados no Termo de Referência para os Estudos Técnicos:</p>
+      <br>
+      
+      <p>>    Proposta de ordenamento urbanístico</p>
+      <p>>    Modelagem econômica da intervenção proposta</p>
+      <p>>    Definição do modelo de gestão de sua implantação</p>
+      <br>
+
+      <p>Além da Proposta de minuta de decreto.</p>
+      <br>
+      
+      <p>Neste sentido, é importante destacar a segurança oferecida à gestão pública advinda desta nova e inovadora legislação urbanística, onde a ZOE e o PIU demandado, configuram passos fundamentais para que houvesse o ambiente institucional suficiente para o planejamento futuro do respectivo território e entorno.</p>
+      <br>
+      
+      <p>Ou seja, a elaboração do PIU é entendida como importante ferramenta, construída pelo poder público municipal através da SMDU e SPUrbanismo, para discutir e instruir a elaboração de um decreto que permitirá a definição de parâmetros para o licenciamento e implantação futuros do NESP, com suas atividades de logística, comércio e abastecimento e atividades acessórias.</p>
+      <br>
+      
+      <p>Pela própria lógica de elaboração de projetos de infraestrutura e de edificações, apenas de posse dos parâmetros construtivos e urbanísticos é possível se fazer um projeto que permita incorporar os elementos necessários para - aí sim - serem conduzidos e discutidos os estudos que endereçam estas questões. Desta forma, o PIU tem a função de elencar estes estudos futuros, como mecanismo de complementação da concepção urbanística, necessária a um projeto desta envergadura e a sua adequada relação com a cidade.</p>
+      <br>
+      
+      <p>Por outro lado, a complexidade dos estudos efetuados cumpre um papel essencial na formulação das diretrizes de desenvolvimento para o futuro. No processo de ampla discussão ocorrido na elaboração deste documento - o processo de elaboração do PIU -, a percepção das dificuldades promove a alavancagem do sistema de participação geral e inaugura um campo institucional de debates e diálogos e de pactuação com a sociedade dos parâmetros urbanísticos para a construção coletiva de um projeto urbanístico de grande impacto na cidade.</p>
+      <br>
+      
+      <p>Neste estudo serão mencionadas diversas questões que impactam positivamente a inserção urbanística deste projeto na cidade e outras que endereçam mitigações de possíveis externalidades negativas, ainda que muitas destas questões só possam e devam ser devidamente definidas no futuro, pois são pontos a serem resolvidos, projetados e dimensionados no detalhamento do trabalho, ou seja, quando efetivamente se iniciarem os estudos, planos e projetos de implantação do NESP e todos os passos de análises e aprovações, inclusive os Estudos de Impacto Ambiental (EIA).</p>
+      <br>
+      
+      <p>Assim, os estudos revelam a preocupação, por exemplo, em usar as áreas verdes de preservação com a visão de integração entre os espaços com permanência humana e os necessários ao bom funcionamento operacional do entreposto (o condomínio logístico), que requer a circulação de veículos de carga de largo porte de dia e à noite (carretas enormes), o que o tornaria incompatível uma localização lindeira à ocupação urbana.</p>
+      <br>
+      
+      <p>A integração com o tecido urbano existente deverá ocorrer através das áreas de transição entre o Condomínio Logístico e Perus, junto às áreas públicas (institucionais), seu viário de acesso público conectado à malha viária de entorno em pontos estratégicos e o potencial recebimento de diversos equipamentos públicos, além de dialogar com os projetos colocalizados da região existentes (sistemas viários e de transporte público, equipamentos sociais, a Estada de Ferro Perus Pirapora, o Parque Luta dos Queixadas e o Parque Anhanguera, a antiga Fábrica de Cimentos, etc.) e toda a infraestrutura pública necessária para sua inserção e para o entorno. Discutir e endereçar os melhoramentos públicos necessários à região neste PIU não significa que o NESP sozinho será responsável por sua implantação. Significa que serão necessários investimentos públicos e privados somados para que o projeto possa trazer todos os benefícios previstos e seu impacto possa ser absorvido de modo planejado e sustentável para a região ao longo do longo processo faseado e planejado de implantação.</p>
+      <br>
+      
+      <p>Ou seja, os Estudos Técnicos do PIU endereçam diversas questões sensíveis à interface do NESP com a região de Perus, aponta as possibilidades de mitigação de eventuais externalidades negativas e sinaliza as oportunidades potenciais de uma desejável interface pública na transição entre o projeto e a cidade: nas áreas de destinação institucional e nas conexões com a cidade se apontam diversas possibilidades de acolhimento de equipamentos públicos de importante demanda pela população local; sugere-se possibilidades de novos traçados viários no entorno e infraestrutura de suporte.</p>
+      <br>
+      
+      <p>Finalmente, deve-se lembrar que o processo de definição do PIU não é ainda a etapa do licenciamento ou da aprovação do projeto, mas sim momento anterior a estes, configurando-se como o pedido de autorização para início dos projetos, que ao final terão, uma vez aprovados pela Prefeitura, parâmetros urbanísticos fixados por um decreto específico do PIU-NESP.</p>
+    </div>
+            </div>
+          </div>
+        </details>
+
+        <div class="popup__descricao collapse--desktop">
+      <strong>Local:</strong> São Paulo, SP.
+      <br>
+
+      <strong>Cliente:</strong> NESP
+      <br>
+      
+      <p>Primeiro PIU aprovado na cidade (SMDU, SP Urbanismo).</p>
+      <br>
+
+      <p>O NESP (Novo Entreposto de São Paulo) em Perus</p>
+      <br>
+      
+      <p>O metabolismo urbano da cidade de São Paulo opera de forma disfuncional na maior parte de seu território, com um modelo do século 20 e uma dinâmica do século 21.</p>
+      <br>
+      
+      <p>A rede logística e a cadeia de abastecimento alimentício da cidade são típicas deste grave descompasso, sintomatizado em uma enorme quantidade de caminhões que circulam pelo tecido urbano, aumentando os congestionamentos e poluindo bairros residenciais. Esta situação traz hoje prejuízos à própria logística de abastecimento e distribuição, com ineficiência e desperdício.</p>
+      <br>
+      
+      <p>A chegada do NESP à região de Perus é peça fundamental na engrenagem que constrói uma rara oportunidade estratégica de desenvolvimento urbano para a cidade.</p>
+      <br>
+      
+      <p>Perus, vetor noroeste de São Paulo, possui a vocação ideal para constituir-se no grande polo logístico da cidade e da Região Metropolitana, ao estar localizado nas bordas da cidade e junto à melhor rede de distribuição logística e de transporte de cargas do país: rodovias Bandeirantes e Anhanguera, Rodoanel, ferrovia, o futuro Ferroanel e ainda o potencial futuro aeroporto de Caieiras.</p>
+      <br>
+      
+      <p>Este polo logístico já faz parte do planejamento estratégico da Macrometrópole e da Região Metropolitana e foi sinalizado no novo PDE. Ou seja, a implementação do NESP em Perus é uma ação bem-vinda e consonante aos planos vigentes.</p>
+      <br>
+      
+      <p>O NESP, empreendimento totalmente privado e constituído por permissionários que operam no setor do abastecimento há décadas, propõe-se a ser o mais moderno e eficiente entreposto do país, com uma implantação gradativa e planejada - cresce enquanto a infraestrutura de suporte também se expande, configurando-se nas próximas décadas em um condomínio logístico de aproximadamente quatro milhões de metros quadrados.</p>
+      <br>
+      
+      <p>Com sua implementação, a região de Perus beneficia-se daquilo que é mais carente: empregos (estimativa de mais de 30 mil vagas qualificadas), em consonância com a estratégia apontada no PDE de levar oportunidades de trabalho às regiões periféricas predominantemente residenciais, cooperando na redução dos movimentos pendulares (residência-trabalho) que tanto afligem a população, especialmente a mais necessitada.</p>
+      <br>
+      
+      <p>Perus beneficia-se, também, com a preservação de grandes áreas verdes e doação de áreas institucionais por parte do grupo empreendedor, que somam mais de 700 mil metros quadrados, com claros benefícios socioambientais à população local. Haverá recuperação e preservação de áreas verdes, criação de parque público e área para receber futuros equipamentos públicos destinados à saúde e educação, demandas importantes da região.</p>
+      <br>
+      
+      <p>A cidade pode ser reinventada através de ações sistêmicas, táticas e estratégicas. O NESP vem ao encontro de demandas urgentes e integra-se a um conjunto de sinergias de caráter estrutural. Temos aqui um desejável projeto “ganha-ganha”.</p>
+      <br>
+
+      <p>São Paulo tem uma rara oportunidade de se reinventar em um de seus gargalos estruturais - a rede logística de abastecimento de alimentos - e requalificar uma região carente, Perus.</p>
+      <br>
+      
+      <p>Perus, inserida na região do Vale do rio Juqueri e da Serra da Cantareira, foi zona de passagem de tropas militares e importante entreposto de abastecimento (!) durante o período colonial e sob a vigência do Império, quando surgiram a atual Av. Raimundo Pereira de Magalhães, ou Estrada Velha de Campinas, e a Estrada São Paulo-Jundiaí. Faz parte do antigo caminho para a região de Campinas e Jundiaí. Atualmente a região é servida pela Linha 7 - Rubi - da CPTM, pelas Rodovias dos Bandeirantes e Anhanguera e pelo Rodoanel Mario Covas e possui o maior parque da cidade, o Parque Anhanguera.</p>
+      <br>
+      <p>Porém, a região de Perus foi ao longo das décadas se tornando receptáculo de destinações indesejáveis (lixão, cemitério de presos políticos, fábrica de cimento poluente).</p>
+      <br>
+      
+      <p>Neste sentido, a chegada do NESP é potencial boa nova para a região: oportunidade única de reverter tal tendência histórica e de reverter o status de bairro-dormitório, como uma das regiões periféricas da cidade com alguns dos piores indicadores econômico-sociais e de qualidade de vida (por exemplo, Perus possui um dos piores IDH da cidade, 0,772, estando na 83º posição dentre os 96 distritos da cidade; a renda domiciliar per capita é de aproximadamente R$ 1.014 - Subprefeitura).</p>
+      <br>
+      
+      <p>As externalidades positivas são relevantes:</p>
+      <br>
+      
+      <p>>   o maior benefício é justamente a maior demanda da região: geração de emprego e renda (mais de 30.000 vagas; empregos com maior renda);</p>
+      <p>>   trabalhar e morar perto (objetivo do PDE) - melhora a mobilidade e a qualidade de vida;</p>
+      <p>>   a localização foi estudada cuidadosamente - trata-se escolha adequada;</p>
+      <p>>   foi disputado por outras localidades mais ricas (Barueri, Suzano);</p>
+      <p>>   não deve haver transtornos à região: os caminhões terão acesso exclusivo pela Rodovia dos Bandeirantes e não circularão no bairro;</p>
+      <p>>   as atividades não são poluentes;</p>
+      <p>>   haverão centralidades internas com todos os serviços e facilidades aos trabalhadores do NESP;</p>
+      <p>>   promove sinergias para a vocação da região que vem se preparando recentemente para receber um grande polo logístico (p.ex.: Perus possui uma ETEC com ensino de logística).</p>
+      <br>
+      
+      <p>Assim, a implantação do NESP oferece a oportunidade de se fazer um turning point positivo na região com medidas compensatórias e estruturadas para que durante os próximos 50 anos os empreendedores consigam construir sustentadamente o entreposto e toda a cadeia produtiva associada. Haverá fases subsequentes para a implantação gradativa do empreendimento de forma planejada para que os impactos sejam bem absorvidos e trabalhados coordenadamente.</p>
+      <br>
+      
+      <p>Lembre-se ainda que há atualmente mais de 8.000 unidades habitacionais em projeto e licenciamento na Subprefeitura de Perus, além de outras ações privadas com suporte de planejamento público, garantindo que o futuro do planejamento qualificado terá o necessário cuidado.</p>
+      <br>
+      
+      <p>Ao pensar em desenvolvimento socioeconômico para os próximos 50 anos exige-se educação qualificada para o mesmo período, de forma a diferenciar o desenvolvimento da região em modelo distinto do que aquele que a deixou como depósito de várias atividades nocivas, como o lixo, por exemplo, não parecendo ser adequado que, após o enfrentamento do fechamento do aterro sanitário que já aconteceu (Aterro Bandeirantes), a região não fosse premiada com o planejamento de ações mais consistentes e de maior valor agregado. Ao se direcionar o investimento privado com este conteúdo para a região, a articulação entre os governos municipal, estadual e federal será fundamental para o sucesso desta construção coletiva.</p>
+      <br>
+      
+      <p>Talvez a questão não seja identificar o NESP como aquele empreendimento que resolverá os problemas de equipamentos públicos e abastecimento da região, mas sim considerar que seu papel, a logística, é o fundamental do Programa de Interesse Público, porque estratégico. Apesar de o NESP ser inteiramente privado e não poder se responsabilizar por todas as demandas públicas do seu entorno, este se responsabilizará por algumas, pois haverá destinação de áreas públicas, conforme os parâmetros desenvolvidos no PIU e assinalados no consequente decreto.</p>
+      <br>
+      
+      <p>Porém, a responsabilidade destes estudos é de apresentar as diversas questões envolvidas em empreendimento deste porte e endereça-las, aí inclusas as externalidades positivas e o endereçamento das medidas mitigatórias das eventuais negativas (objeto dos futuros estudos de impacto), assim como demonstrar o Programa de Interesse Público dentro do escopo do Termo de Referência para os Estudos Técnicos, previamente aprovado e cujo conteúdo se apresenta a seguir.</p>
+      <br>
+      
+      
+      <p>O PIU: Projeto de Intervenção Urbana</p>
+      <br>
+      
+      <p>Os Projetos de Intervenção Urbana (PIU) são os estudos técnicos necessários a promover o ordenamento e a reestruturação urbana em áreas subutilizadas e com potencial de transformação na cidade de São Paulo de acordo com o Marco Regulatório do Desenvolvimento Urbano municipal: trata-se do Artigo 136 do Plano Diretor Estratégico (PDE; Lei no. 16.050/2014). O Zoneamento (Lei Parcelamento, Uso e Ocupação do Solo - no. 16.402/16) em seu Artigo 15. Determina que as Zonas de Ocupação Especial (ZOE) (...) necessitem de disciplina especial de parcelamento, uso e ocupação do solo com elaboração de PIU, aprovado por decreto, observados os coeficientes de aproveitamento estabelecidos por Macroárea conforme Quadro 2A da Lei n. 16.050/16.</p>
+      <br>
+      
+      <p>Estando grande parte do território do Novo Entreposto de São Paulo (NESP) dentro de áreas de ZOE, configura-se a necessidade deste PIU (PIU - NESP).</p>
+      <br>
+      
+      <p>Estes estudos apresentam assim o programa de interesse público do NESP, inserido no âmbito do Termo de Referência para os Estudos Técnicos - aprovado pela Prefeitura de São Paulo, através da São Paulo Urbanismo e Secretaria de Desenvolvimento Urbano (SMDU) -, tendo ainda absorvido e direcionado contribuições da sociedade advindas da Consulta Pública e da Audiência Pública realizadas, além da constante interação com técnicos da Prefeitura.</p>
+      <br>
+      
+      <p>O objetivo do PIU-NESP é subsidiar a Prefeitura a determinar os parâmetros urbanísticos em ZOE.</p>
+      <br>
+      
+      <p>Em fase anterior foi apresentado o Diagnóstico da área objeto da intervenção, com caracterização dos seus aspectos sócio-territoriais e ambientais e agora estes estudos apresentam, baseados no Termo de Referência para os Estudos Técnicos:</p>
+      <br>
+      
+      <p>>    Proposta de ordenamento urbanístico</p>
+      <p>>    Modelagem econômica da intervenção proposta</p>
+      <p>>    Definição do modelo de gestão de sua implantação</p>
+      <br>
+
+      <p>Além da Proposta de minuta de decreto.</p>
+      <br>
+      
+      <p>Neste sentido, é importante destacar a segurança oferecida à gestão pública advinda desta nova e inovadora legislação urbanística, onde a ZOE e o PIU demandado, configuram passos fundamentais para que houvesse o ambiente institucional suficiente para o planejamento futuro do respectivo território e entorno.</p>
+      <br>
+      
+      <p>Ou seja, a elaboração do PIU é entendida como importante ferramenta, construída pelo poder público municipal através da SMDU e SPUrbanismo, para discutir e instruir a elaboração de um decreto que permitirá a definição de parâmetros para o licenciamento e implantação futuros do NESP, com suas atividades de logística, comércio e abastecimento e atividades acessórias.</p>
+      <br>
+      
+      <p>Pela própria lógica de elaboração de projetos de infraestrutura e de edificações, apenas de posse dos parâmetros construtivos e urbanísticos é possível se fazer um projeto que permita incorporar os elementos necessários para - aí sim - serem conduzidos e discutidos os estudos que endereçam estas questões. Desta forma, o PIU tem a função de elencar estes estudos futuros, como mecanismo de complementação da concepção urbanística, necessária a um projeto desta envergadura e a sua adequada relação com a cidade.</p>
+      <br>
+      
+      <p>Por outro lado, a complexidade dos estudos efetuados cumpre um papel essencial na formulação das diretrizes de desenvolvimento para o futuro. No processo de ampla discussão ocorrido na elaboração deste documento - o processo de elaboração do PIU -, a percepção das dificuldades promove a alavancagem do sistema de participação geral e inaugura um campo institucional de debates e diálogos e de pactuação com a sociedade dos parâmetros urbanísticos para a construção coletiva de um projeto urbanístico de grande impacto na cidade.</p>
+      <br>
+      
+      <p>Neste estudo serão mencionadas diversas questões que impactam positivamente a inserção urbanística deste projeto na cidade e outras que endereçam mitigações de possíveis externalidades negativas, ainda que muitas destas questões só possam e devam ser devidamente definidas no futuro, pois são pontos a serem resolvidos, projetados e dimensionados no detalhamento do trabalho, ou seja, quando efetivamente se iniciarem os estudos, planos e projetos de implantação do NESP e todos os passos de análises e aprovações, inclusive os Estudos de Impacto Ambiental (EIA).</p>
+      <br>
+      
+      <p>Assim, os estudos revelam a preocupação, por exemplo, em usar as áreas verdes de preservação com a visão de integração entre os espaços com permanência humana e os necessários ao bom funcionamento operacional do entreposto (o condomínio logístico), que requer a circulação de veículos de carga de largo porte de dia e à noite (carretas enormes), o que o tornaria incompatível uma localização lindeira à ocupação urbana.</p>
+      <br>
+      
+      <p>A integração com o tecido urbano existente deverá ocorrer através das áreas de transição entre o Condomínio Logístico e Perus, junto às áreas públicas (institucionais), seu viário de acesso público conectado à malha viária de entorno em pontos estratégicos e o potencial recebimento de diversos equipamentos públicos, além de dialogar com os projetos colocalizados da região existentes (sistemas viários e de transporte público, equipamentos sociais, a Estada de Ferro Perus Pirapora, o Parque Luta dos Queixadas e o Parque Anhanguera, a antiga Fábrica de Cimentos, etc.) e toda a infraestrutura pública necessária para sua inserção e para o entorno. Discutir e endereçar os melhoramentos públicos necessários à região neste PIU não significa que o NESP sozinho será responsável por sua implantação. Significa que serão necessários investimentos públicos e privados somados para que o projeto possa trazer todos os benefícios previstos e seu impacto possa ser absorvido de modo planejado e sustentável para a região ao longo do longo processo faseado e planejado de implantação.</p>
+      <br>
+      
+      <p>Ou seja, os Estudos Técnicos do PIU endereçam diversas questões sensíveis à interface do NESP com a região de Perus, aponta as possibilidades de mitigação de eventuais externalidades negativas e sinaliza as oportunidades potenciais de uma desejável interface pública na transição entre o projeto e a cidade: nas áreas de destinação institucional e nas conexões com a cidade se apontam diversas possibilidades de acolhimento de equipamentos públicos de importante demanda pela população local; sugere-se possibilidades de novos traçados viários no entorno e infraestrutura de suporte.</p>
+      <br>
+      
+      <p>Finalmente, deve-se lembrar que o processo de definição do PIU não é ainda a etapa do licenciamento ou da aprovação do projeto, mas sim momento anterior a estes, configurando-se como o pedido de autorização para início dos projetos, que ao final terão, uma vez aprovados pela Prefeitura, parâmetros urbanísticos fixados por um decreto específico do PIU-NESP.</p>
+    </div>
+
+        <p class="popup__data">2016</p>
+      </div>
+
+      <div class="popup__portfolio g-gap">
+        <img class="popup__img popup__img--thumb" width="600" height="400" opentozoom src="/assets/projetos/urb_19_piu_nesp/fig_01_piu_nesp.jpg" loading="lazy" alt="PIU do Novo Entreposto de São Paulo">
+
+        <div class="popup__grid g-gap">
+          <img class="popup__img" src="/assets/projetos/urb_19_piu_nesp/fig_02_piu_nesp (2).png" width="300" height="300" opentozoom loading="lazy" alt="PIU do Novo Entreposto de São Paulo"><img class="popup__img" src="/assets/projetos/urb_19_piu_nesp/fig_03_piu_nesp.png" width="300" height="300" opentozoom loading="lazy" alt="PIU do Novo Entreposto de São Paulo"><img class="popup__img" src="/assets/projetos/urb_19_piu_nesp/fig_04_piu_nesp (2).png" width="300" height="300" opentozoom loading="lazy" alt="PIU do Novo Entreposto de São Paulo"><img class="popup__img" src="/assets/projetos/urb_19_piu_nesp/fig_05_piu_nesp.png" width="300" height="300" opentozoom loading="lazy" alt="PIU do Novo Entreposto de São Paulo"><img class="popup__img" src="/assets/projetos/urb_19_piu_nesp/fig_06_piu_nesp.png" width="300" height="300" opentozoom loading="lazy" alt="PIU do Novo Entreposto de São Paulo"><img class="popup__img" src="/assets/projetos/urb_19_piu_nesp/fig_07_piu_nesp.png" width="300" height="300" opentozoom loading="lazy" alt="PIU do Novo Entreposto de São Paulo"><img class="popup__img" src="/assets/projetos/urb_19_piu_nesp/fig_08_piu_nesp.png" width="300" height="300" opentozoom loading="lazy" alt="PIU do Novo Entreposto de São Paulo"><img class="popup__img" src="/assets/projetos/urb_19_piu_nesp/fig_09_piu_nesp.png" width="300" height="300" opentozoom loading="lazy" alt="PIU do Novo Entreposto de São Paulo"><img class="popup__img" src="/assets/projetos/urb_19_piu_nesp/fig_10_piu_nesp.jpg" width="300" height="300" opentozoom loading="lazy" alt="PIU do Novo Entreposto de São Paulo"><img class="popup__img" src="/assets/projetos/urb_19_piu_nesp/fig_11_piu_nesp.jpg" width="300" height="300" opentozoom loading="lazy" alt="PIU do Novo Entreposto de São Paulo"><img class="popup__img" src="/assets/projetos/urb_19_piu_nesp/fig_11_piu_nesp.png" width="300" height="300" opentozoom loading="lazy" alt="PIU do Novo Entreposto de São Paulo"><img class="popup__img" src="/assets/projetos/urb_19_piu_nesp/fig_12_piu_nesp.jpg" width="300" height="300" opentozoom loading="lazy" alt="PIU do Novo Entreposto de São Paulo"><img class="popup__img" src="/assets/projetos/urb_19_piu_nesp/fig_13_piu_nesp.png" width="300" height="300" opentozoom loading="lazy" alt="PIU do Novo Entreposto de São Paulo"><img class="popup__img" src="/assets/projetos/urb_19_piu_nesp/fig_14_piu_nesp.png" width="300" height="300" opentozoom loading="lazy" alt="PIU do Novo Entreposto de São Paulo"><img class="popup__img" src="/assets/projetos/urb_19_piu_nesp/fig_15_piu_nesp.png" width="300" height="300" opentozoom loading="lazy" alt="PIU do Novo Entreposto de São Paulo"><img class="popup__img" src="/assets/projetos/urb_19_piu_nesp/fig_16_piu_nesp.png" width="300" height="300" opentozoom loading="lazy" alt="PIU do Novo Entreposto de São Paulo"><img class="popup__img" src="/assets/projetos/urb_19_piu_nesp/fig_17_piu_nesp.png" width="300" height="300" opentozoom loading="lazy" alt="PIU do Novo Entreposto de São Paulo">
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+<script type="module">
+// Caminhos absolutos: este script também roda nas páginas de cada projeto (/projetos/<slug>/)
+import { data_projetos } from '/datas/data_projects.js'
+import { openPopup, setupPopup } from '/components/popup.js'
+import { loadImages } from '/main.js'
+import { attributesNames } from '/constants/constants.js'
+import { verififyHashToOpenPopup } from '/communs/urls.js'
+import { projectPath } from '/communs/slug.js'
+
+
+// ===== ONMOUNTED =====
+document.addEventListener('DOMContentLoaded', () => {
+  initHTMLGrid('todos')
+
+  // Página de um projeto: o popup já vem no HTML, só falta ligar os comportamentos
+  const popupDaPagina = document.getElementById('popupcontent')
+  if (popupDaPagina) setupPopup(popupDaPagina)
+  else verififyHashToOpenPopup(data_projetos)
+})
+
+// Botão "voltar" do navegador com o popup aberto: fecha o popup
+// Botão "avançar" para o endereço de um projeto: abre o popup dele
+window.addEventListener('popstate', () => {
+  const popupAberto = document.querySelector('#popupcontent:not(.slowFade--close)')
+  const projeto = data_projetos.find(obj => projectPath(obj) === location.pathname)
+
+  if (popupAberto && !projeto) popupAberto.querySelector('.popup__close')?.click()
+  if (!popupAberto && projeto) openPopup(data_projetos, Number(projeto.id))
+})
+
+
+// ===== VARIABLES =====
+const elGrid = document.getElementById('grid')
+const typeInput = document.getElementById('typeInput')
+const filtersBtns = document.querySelectorAll('.filter__btn')
+
+
+// ===== METHODS =====
+const initHTMLGrid = (category) => {
+
+  elGrid.innerHTML = ''
+  typeInput.value = ''
+  elGrid.scrollTop = 0;
+  
+  let dataGrid = []
+  if (category === 'todos') dataGrid = data_projetos
+  if (category === 'arquitetura') dataGrid = data_projetos.filter(obj => obj.type === 'arquitetura')
+  if (category === 'urbanismo') dataGrid = data_projetos.filter(obj => obj.type === 'urbanismo')
+
+  dataGrid.forEach((obj, index) => {
+    // Link de verdade para a página do projeto (o Google segue; Ctrl+clique abre em outra aba).
+    // No clique normal, abre o popup como sempre.
+    const elThumb = document.createElement('a')
+    elThumb.href = projectPath(obj)
+    elThumb.classList.add('grid__btn')
+    elThumb.setAttribute('type', obj.type)
+    elThumb.setAttribute(attributesNames.projectId, obj.id)
+    if (obj.imgSizeClass) elThumb.classList.add(obj.imgSizeClass)
+
+    elThumb.innerHTML = `
+      <div class="g-hover g-hover__line-height">
+        <p>${obj.title}</p>
+        <p class="g-hover__type">${obj.type}</p>
+      </div>
+      <img class="grid__img" width="300" height="300" src="/assets/${obj.imagesPaths[0]}" loading="lazy" alt="${obj.title}">
+      <p class="g-grid__mobile">${obj.title}</p>
+    `
+
+    elThumb?.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return
+      event.preventDefault()
+      openPopup(data_projetos, event)
+    })
+    elGrid?.appendChild(elThumb)
+  })
+
+  loadImages(document.querySelectorAll('img'))
+
+  filtersLogics()
+}
+
+const filterGrid_byTyping = (input) => {
+  const val = normalizeStr(input.target.value)
+
+  const gridBtn = document.querySelectorAll('.grid__btn')
+  gridBtn?.forEach(obj => {
+    const title = obj.querySelector('.g-hover')?.textContent ?? ''
+    handleVisibility(obj, normalizeStr(title).includes(val))
+  })
+}
+
+const filterGrid_byButtons = (event) => {
+  document.querySelector('[activeFilter]')?.removeAttribute('activeFilter')
+  event.currentTarget?.setAttribute('activeFilter', '')
+  
+  const filterParam = event.currentTarget?.getAttribute('data-filter')
+  initHTMLGrid(filterParam)
+
+  const gridBtn = document.querySelectorAll('.grid__btn')
+  gridBtn?.forEach(obj => handleVisibility(obj, obj.getAttribute('type') == filterParam || filterParam == 'todos'))
+}
+
+const filtersLogics = () => {
+  typeInput?.removeEventListener('input', filterGrid_byTyping)
+  typeInput?.addEventListener('input', filterGrid_byTyping)
+  filtersBtns?.forEach(obj => obj.removeEventListener('click', filterGrid_byButtons))
+  filtersBtns?.forEach(obj => obj.addEventListener('click', filterGrid_byButtons))
+}
+
+const handleVisibility = (obj, validation) => obj.style.display = validation ? 'block' : 'none'
+
+const normalizeStr = (str) => str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+
+</script>
+</html>

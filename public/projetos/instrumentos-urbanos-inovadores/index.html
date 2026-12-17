@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<!-- Página gerada por scripts/gerar-paginas-projetos.mjs. Não edite este arquivo: edite public/projetos.html ou public/datas/data_projects.js e rode o script de novo. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instrumentos Urbanos Inovadores | STUCHI &amp; LEITE</title>
+  <link rel="icon" href="/assets/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style/global.css">
+  <script type="module" src="/main.js"></script>
+
+  <meta name="description" content="A Quadra Modelo: oportunidade de promover urbanidade com arquitetura">
+  <link rel="canonical" href="https://www.stuchileite.com/projetos/instrumentos-urbanos-inovadores/">
+  <meta property="og:title" content="Instrumentos Urbanos Inovadores | STUCHI &amp; LEITE">
+  <meta property="og:description" content="A Quadra Modelo: oportunidade de promover urbanidade com arquitetura">
+  <meta property="og:image" content="https://www.stuchileite.com/assets/projetos/urb_18_instrumentos_urbanos_inovadores_ppps_urbanos_piu/fig_06_perspectiva.png">
+  <meta property="og:url" content="https://www.stuchileite.com/projetos/instrumentos-urbanos-inovadores/">
+  <meta property="og:site_name" content="stuchileite">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://www.stuchileite.com/"},{"@type":"ListItem","position":2,"name":"Projetos","item":"https://www.stuchileite.com/projetos.html"},{"@type":"ListItem","position":3,"name":"Instrumentos Urbanos Inovadores","item":"https://www.stuchileite.com/projetos/instrumentos-urbanos-inovadores/"}]}</script>
+</head>
+
+<style>
+#body-scroll {
+  height: calc(100vh - 178px) !important; 
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 20vw;
+  grid-auto-flow: dense;
+  height: 100%;
+  margin: auto;
+  width: calc(100% - 200px);
+}
+.grid__btn {
+  display: block;
+  position: relative;
+  color: inherit;
+  cursor: pointer;
+  overflow: hidden;
+  margin-bottom: 14px;
+  -webkit-tap-highlight-color: transparent;
+}
+.grid__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: top;
+}
+.grid--col1 {
+  grid-column: span 1;
+  grid-row: span 2;
+}
+.grid--col2 {
+  grid-column: span 2;
+}
+.grid--col3 {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+/* filter */
+.filter {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  background: white;
+}
+.filter__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(100% - 200px);
+  padding-bottom: 12px;
+  margin: 22px 0 34px 0;
+  padding-right: 10px;
+}
+.filter__buttons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.filter__btn {
+  position: relative;
+  font-weight: 400;
+  font-size: 16px;
+  transition: .3s;
+  color: black;
+  -webkit-tap-highlight-color: transparent;
+}
+.filter__btn::before {
+  content: '';
+  position: absolute;
+  top: calc(100% - 1px);
+  transition: .3s;
+  width: 100%;
+  border-bottom: 2px solid transparent;
+}
+[activeFilter].filter__btn {
+  color: var(--vermelho_00) !important;
+} 
+[activeFilter].filter__btn::before {
+  content: '';
+  position: absolute;
+  top: calc(100% - 1px);
+  width: 100%;
+  border-bottom: 2px solid var(--vermelho_00);
+}
+.filter__btn:hover {
+  color: var(--vermelho_00);
+  transition: .3s;
+}
+.filter__text {
+  border: 1px solid black;
+  height: 30px;
+  padding: 0 14px;
+  width: 240px;
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 0;
+}
+@media screen and (min-width: 1400px) {
+  .grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+@media screen and (max-width: 1000px) {
+  .grid__img {
+    height: calc(100% - 28px);
+  }
+  .filter {
+    top: 50px;
+  }
+  .filter {
+    height: auto;
+  }
+  .filter__container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0;
+    padding-bottom: 12px;
+    width: calc(100% - 20px);
+    margin: 0;
+  }
+  .grid {
+    width: calc(100% - 20px);
+    display: flex;
+    flex-direction: column;
+  }
+  .filter__btn {
+    font-size: 14px;
+  }
+}
+</style>
+
+<body>
+  <div class="filter">
+    <div class="filter__container">
+      <div class="filter__buttons">
+        <button class="filter__btn" data-filter="todos" activeFilter>Todos</button>
+        <button class="filter__btn" data-filter="arquitetura">Arquitetura</button>
+        <button class="filter__btn" data-filter="urbanismo">Urbanismo</button>
+      </div>
+      <input class="filter__text" type="text" id="typeInput" placeholder="Pesquisar">
+    </div>
+  </div>
+
+  <div id="body-scroll">
+    <main>
+      <div class="grid g-gap" id="grid"></div>
+    </main>
+  </div>
+  <div class="popup slowFade--open" id="popupcontent" closable="true">
+    <div class="popup__content">
+      <button class="popup__close" closable="true" aria-label="Fechar popup">✕</button>
+      <div class="popup__container">
+        <h1 class="popup__title">Instrumentos Urbanos Inovadores</h1>
+
+        <details class="collapse collapse--mobile" open>
+          <summary class="collapse__summary"></summary>
+
+          <div class="collapse__content">
+            <div class="collapse__inner">
+              <div class="popup__descricao">
+      Novas oportunidades de viabilizar a requalificação urbana com uso equilibrado socialmente do território
+      <p>A Quadra Modelo: oportunidade de promover urbanidade com arquitetura</p>
+      <br>
+      
+      <p>Cidades equilibradas, sustentáveis, inclusivas e &quot;inteligentes&quot; são as que permitem requalificar suas áreas deterioradas. Melhorar as regiões centrais, adensá-las com diversidade de usos e priorizar a habitação social é o primeiro passo para termos cidades mais humanas, e as novas oportunidades advêm potencialmente dos Instrumentos Urbanos Inovadores, dentre os quais as PPPs urbanas simplificadas (Belo Horizonte) e concentradas (Nova Friburgo) e os Projetos de Intervenção Urbana (PIUs) em São Paulo. São novas oportunidades para o desenvolvimento urbano se conduzidas com o interesse público (&quot;o coração do PIU é seu Programa de Interesse Público&quot;).</p>
+      <br>
+
+      <p>As parcerias público-privadas nas cidades - PPPs urbanas - há muito se mostraram instrumentos potencialmente eficazes no exterior para viabilizar a remediação de territórios deteriorados. Os territórios deteriorados e os chamados “vazios urbanos” estão normalmente situados em regiões centrais dotadas de boa infraestrutura e diversidade de equipamentos públicos. Nelas se concentram mais empregos e algumas das melhores oportunidades presentes naquilo que se convencionou chamar de a maior invenção humana: a cidade. Basta lembrar, por exemplo, que o centro expandido de São Paulo recebe “um Uruguai” (o equivalente à sua população de 3 milhões de pessoas) todo dia, num incrível e absolutamente ineﬁciente movimento pendular. Ali se ofertam mais de uma centena de vagas de trabalho para cada morador. Centro: muito trabalho e poucos moradores. Estes morando afastados se deslocam aos milhões diariamente até as regiões mais centrais. </p>
+      <br>
+
+      <p>O século 21 é o século das cidades, e a busca atual é pela construção daquilo que chamamos “urbanidade”: cidades vivas e dinâmicas, cidades para as. A urbanidade se constrói com processos sistêmicos - não há solução mágica para os problemas urbanos, ao contrário das falas comuns de prefeitos em campanha! - com ações planejadas e concretizadas a longo, médio e curto prazos.</p>
+      <br>
+      
+      <p>O metabolismo de nossas cidades - fruto da dramática explosão urbana e de uma terrível série de erros de planejamento cometidos no século 20 - deve ser reinventado com a construção sistêmica de uma cidade constituída por uma rede de núcleos urbanos compactos, densos e com usos diversiﬁcados e mistos.</p>
+      <br>
+      
+      <p>É nesses territórios compactos de usos diversiﬁcados que os moradores poderão desenvolver as atividades da vida cotidiana em pequenos deslocamentos, sem depender do carro - morar, trabalhar e encontrar as amenidades do dia-a-dia de modo compacto e próximo.</p>
+      <br>
+
+      <p>Ora, se nossas cidades explodiram e se d</p>esenvolveram deixando pelo caminho os “vazios urbanos” e áreas deterioradas justamente em localizações centrais dotadas do potencial para se conﬁgurarem como territórios compactos e multifuncionais, urge recuperá-los. 
+      <br>
+
+      <p>Os instrumentos tradicionais para isso têm sido, essencialmente, dois até então:</p>
+
+      <p>(1) Novos parâmetros na revisão dos Planos Diretores e (2) a implementação das Operações Urbanas Consorciadas. O primeiro é uma janela de oportunidade preciosa que monta um novo tabuleiro urbano e poucas cidades a estão usando adequadamente, procurando inovar; São Paulo, com seu novo PDE (2014), o fez com maestria e lançou um horizonte promissor. São soluções demoradas, políticas públicas de médio e longo prazo.</p>
+      <p>(2) A segunda tem se revelado infelizmente morosa, complexa e pouco eﬁciente na construção da desejável urbanidade e da inclusão socioterritorial. Fora da cidade de São Paulo, as operações urbanas consorciadas amparadas no Estatuto da Cidade não lograram o êxito que buscavam por duas razões: necessidade de comercialização dos CEPACs na Bolsa de Valores de São Paulo e gigantismo das poligonais de intervenção além de outros equívocos. Quando houve êxito, foi essencialmente financeiro e não urbanístico, e quase nada inclusivo socialmente.</p>
+      <br>
+      
+      <p>É neste contexto que surgem as promissoras novidades das PPPs Urbanas simpliﬁcadas e as concentradas. Elas são instrumentos urbanos e legais que simpliﬁcam muito as Operações Urbanas Consorciadas e geram novas oportunidades, mais ágeis, de requaliﬁcação urbana. </p>
+      <br>
+      
+      <p>Em dezembro surgiu a Medida Provisória 700 (MP 700/2015), publicada no ﬁnal do ano pelo Governo Federal, que, mesmo carente de revisões (poderia incorporar projetos prévios em seu escopo, por exemplo), pode revolucionar de forma positiva a forma como são feitas as desapropriações pelo Poder Público com a ﬁnalidade de reurbanizar a cidade, dotando-a de maior agilidade jurídica. É a graxa no mecanismo dos novos e inovadores instrumentos: as PPPs urbanas simpliﬁcadas e concentradas.</p>
+      <br>
+      
+      <p>O novo Plano Diretor de Belo Horizonte apresentou o instrumento das Operações Urbanas simpliﬁcadas: trata-se de legislação ágil que permite a intervenção de requaliﬁcação urbana em alguns quarteirões para uso de área pública, aumentando o potencial construtivo e exigindo do empreendedor benfeitorias diretas ao plano especíﬁco.</p>
+      <br>
+
+      <p>No novo Plano de Desenvolvimento Urbano Estratégico de Nova Friburgo, que desenvolvemos em 2015 (PDUE Nova Friburgo 2050; Stuchi &amp; Leite / SEMMADUS-PMNF), lançamos de maneira inovadora a Operação Urbana Concentrada, que permite operações urbanas especíﬁcas e viáveis tanto nas áreas privadas quanto em públicas, instrumento que poderá alavancar a emergência do Polo Cultural em alguns quarteirões no centro da cidade.</p>
+      <br>
+
+      <p>A janela constitucional é muito clara: os municípios podem dispor sobre sua própria forma de uso, ocupação e parcelamento do solo sob o amparo da sua Política Urbana. O rol de instrumentos do Estatuto da Cidade não é exaustivo, podendo os Municípios trazer suas próprias formulações, desde que respeitem, por compliance urbanística, as regras incidentes. </p>
+      <br>
+
+      <p>Finalmente, temos o PIU, Projetos de Intervenção Urbana, o mais recente instrumento urbano regulamentado pela cidade, derivado de seu PDE. O objetivo é a promoção da reestruturação urbana em áreas subutilizadas, com potencial de transformação e de adensamento residencial com uso misto e, sempre com interesse público. A meta é viabilizar a transformação a partir de intervenções pontuais ao longo dos eixos de transporte e junto a áreas cujos imóveis não cumprem a função social, valendo-se das novas ferramentas da MP 700/2015.</p>
+      <br>
+      
+      <p>Pode-se utilizar dos institutos da desapropriação para fins urbanísticos; do parcelamento, edificação e utilização compulsórios (PEUC) dos imóveis não edificados, subutilizados ou não utilizados, principalmente os já notificados no perímetro; do retrofit total e do consórcio imobiliário.</p>
+      <br>
+      
+      <p>Os novos instrumentos urbanos aproximam as cidades brasileiras de casos de sucesso como Paris, Barcelona e San Francisco que se utilizam de instrumentos de inovação urbana específicos muitas vezes associados às PPPs Urbanas, há muito tempo com sucesso: pode-se alavancar um desejável processo de ‘pequenas operações urbanas’, mais ágeis, rápidas e eﬁcientes e próximas da vida quotidiana, com maior potencial de êxito. São oportunidades onde a reabilitação urbana é viabilizada por um espaço compacto, multifuncional, socialmente integrador. Habitação social, parques, equipamentos coletivos e empreendimentos diversos, enfim, são inúmeras as possibilidades e tudo isto pode estar associado ao projeto que demande a desapropriação em um projeto público, além de áreas privadas que tenham projeto especíﬁco de requaliﬁcação para realização da justa distribuição dos ônus e bônus da urbanização. </p>
+      <br>
+      
+      <p>A modelagem aqui apresentada foi desenvolvida com base nesses instrumentos para uma região da área central de São Paulo. O objetivo é usar a oportunidade dos novos instrumentos urbanos para lançar um modelo de arquitetura e urbanismo que agregue inovação ao mercado e gere a desejável urbanidade em nossas áreas centrais. A Quadra Modelo é um complexo multifuncional, com fruição urbana, adensamento residencial, usos diversificados, retrofit de edificação pré-existente, equipamento âncora, fachadas ativas e edifícios híbridos junto ao eixo de mobilidade.</p>
+      <br>
+
+      <strong>Autores:</strong> Carlos Leite, Bernardo Chezzi 
+      <br>
+      
+      <strong>Projeto:</strong> STUCHI &amp; LEITE PROJETOS
+      <br>
+      
+      <strong>Equipe:</strong> Fabiana Stuchi, Danilo Bochini, Francisco Costardi, Jaime Vega, Daniela Mello
+    </div>
+            </div>
+          </div>
+        </details>
+
+        <div class="popup__descricao collapse--desktop">
+      Novas oportunidades de viabilizar a requalificação urbana com uso equilibrado socialmente do território
+      <p>A Quadra Modelo: oportunidade de promover urbanidade com arquitetura</p>
+      <br>
+      
+      <p>Cidades equilibradas, sustentáveis, inclusivas e &quot;inteligentes&quot; são as que permitem requalificar suas áreas deterioradas. Melhorar as regiões centrais, adensá-las com diversidade de usos e priorizar a habitação social é o primeiro passo para termos cidades mais humanas, e as novas oportunidades advêm potencialmente dos Instrumentos Urbanos Inovadores, dentre os quais as PPPs urbanas simplificadas (Belo Horizonte) e concentradas (Nova Friburgo) e os Projetos de Intervenção Urbana (PIUs) em São Paulo. São novas oportunidades para o desenvolvimento urbano se conduzidas com o interesse público (&quot;o coração do PIU é seu Programa de Interesse Público&quot;).</p>
+      <br>
+
+      <p>As parcerias público-privadas nas cidades - PPPs urbanas - há muito se mostraram instrumentos potencialmente eficazes no exterior para viabilizar a remediação de territórios deteriorados. Os territórios deteriorados e os chamados “vazios urbanos” estão normalmente situados em regiões centrais dotadas de boa infraestrutura e diversidade de equipamentos públicos. Nelas se concentram mais empregos e algumas das melhores oportunidades presentes naquilo que se convencionou chamar de a maior invenção humana: a cidade. Basta lembrar, por exemplo, que o centro expandido de São Paulo recebe “um Uruguai” (o equivalente à sua população de 3 milhões de pessoas) todo dia, num incrível e absolutamente ineﬁciente movimento pendular. Ali se ofertam mais de uma centena de vagas de trabalho para cada morador. Centro: muito trabalho e poucos moradores. Estes morando afastados se deslocam aos milhões diariamente até as regiões mais centrais. </p>
+      <br>
+
+      <p>O século 21 é o século das cidades, e a busca atual é pela construção daquilo que chamamos “urbanidade”: cidades vivas e dinâmicas, cidades para as. A urbanidade se constrói com processos sistêmicos - não há solução mágica para os problemas urbanos, ao contrário das falas comuns de prefeitos em campanha! - com ações planejadas e concretizadas a longo, médio e curto prazos.</p>
+      <br>
+      
+      <p>O metabolismo de nossas cidades - fruto da dramática explosão urbana e de uma terrível série de erros de planejamento cometidos no século 20 - deve ser reinventado com a construção sistêmica de uma cidade constituída por uma rede de núcleos urbanos compactos, densos e com usos diversiﬁcados e mistos.</p>
+      <br>
+      
+      <p>É nesses territórios compactos de usos diversiﬁcados que os moradores poderão desenvolver as atividades da vida cotidiana em pequenos deslocamentos, sem depender do carro - morar, trabalhar e encontrar as amenidades do dia-a-dia de modo compacto e próximo.</p>
+      <br>
+
+      <p>Ora, se nossas cidades explodiram e se d</p>esenvolveram deixando pelo caminho os “vazios urbanos” e áreas deterioradas justamente em localizações centrais dotadas do potencial para se conﬁgurarem como territórios compactos e multifuncionais, urge recuperá-los. 
+      <br>
+
+      <p>Os instrumentos tradicionais para isso têm sido, essencialmente, dois até então:</p>
+
+      <p>(1) Novos parâmetros na revisão dos Planos Diretores e (2) a implementação das Operações Urbanas Consorciadas. O primeiro é uma janela de oportunidade preciosa que monta um novo tabuleiro urbano e poucas cidades a estão usando adequadamente, procurando inovar; São Paulo, com seu novo PDE (2014), o fez com maestria e lançou um horizonte promissor. São soluções demoradas, políticas públicas de médio e longo prazo.</p>
+      <p>(2) A segunda tem se revelado infelizmente morosa, complexa e pouco eﬁciente na construção da desejável urbanidade e da inclusão socioterritorial. Fora da cidade de São Paulo, as operações urbanas consorciadas amparadas no Estatuto da Cidade não lograram o êxito que buscavam por duas razões: necessidade de comercialização dos CEPACs na Bolsa de Valores de São Paulo e gigantismo das poligonais de intervenção além de outros equívocos. Quando houve êxito, foi essencialmente financeiro e não urbanístico, e quase nada inclusivo socialmente.</p>
+      <br>
+      
+      <p>É neste contexto que surgem as promissoras novidades das PPPs Urbanas simpliﬁcadas e as concentradas. Elas são instrumentos urbanos e legais que simpliﬁcam muito as Operações Urbanas Consorciadas e geram novas oportunidades, mais ágeis, de requaliﬁcação urbana. </p>
+      <br>
+      
+      <p>Em dezembro surgiu a Medida Provisória 700 (MP 700/2015), publicada no ﬁnal do ano pelo Governo Federal, que, mesmo carente de revisões (poderia incorporar projetos prévios em seu escopo, por exemplo), pode revolucionar de forma positiva a forma como são feitas as desapropriações pelo Poder Público com a ﬁnalidade de reurbanizar a cidade, dotando-a de maior agilidade jurídica. É a graxa no mecanismo dos novos e inovadores instrumentos: as PPPs urbanas simpliﬁcadas e concentradas.</p>
+      <br>
+      
+      <p>O novo Plano Diretor de Belo Horizonte apresentou o instrumento das Operações Urbanas simpliﬁcadas: trata-se de legislação ágil que permite a intervenção de requaliﬁcação urbana em alguns quarteirões para uso de área pública, aumentando o potencial construtivo e exigindo do empreendedor benfeitorias diretas ao plano especíﬁco.</p>
+      <br>
+
+      <p>No novo Plano de Desenvolvimento Urbano Estratégico de Nova Friburgo, que desenvolvemos em 2015 (PDUE Nova Friburgo 2050; Stuchi &amp; Leite / SEMMADUS-PMNF), lançamos de maneira inovadora a Operação Urbana Concentrada, que permite operações urbanas especíﬁcas e viáveis tanto nas áreas privadas quanto em públicas, instrumento que poderá alavancar a emergência do Polo Cultural em alguns quarteirões no centro da cidade.</p>
+      <br>
+
+      <p>A janela constitucional é muito clara: os municípios podem dispor sobre sua própria forma de uso, ocupação e parcelamento do solo sob o amparo da sua Política Urbana. O rol de instrumentos do Estatuto da Cidade não é exaustivo, podendo os Municípios trazer suas próprias formulações, desde que respeitem, por compliance urbanística, as regras incidentes. </p>
+      <br>
+
+      <p>Finalmente, temos o PIU, Projetos de Intervenção Urbana, o mais recente instrumento urbano regulamentado pela cidade, derivado de seu PDE. O objetivo é a promoção da reestruturação urbana em áreas subutilizadas, com potencial de transformação e de adensamento residencial com uso misto e, sempre com interesse público. A meta é viabilizar a transformação a partir de intervenções pontuais ao longo dos eixos de transporte e junto a áreas cujos imóveis não cumprem a função social, valendo-se das novas ferramentas da MP 700/2015.</p>
+      <br>
+      
+      <p>Pode-se utilizar dos institutos da desapropriação para fins urbanísticos; do parcelamento, edificação e utilização compulsórios (PEUC) dos imóveis não edificados, subutilizados ou não utilizados, principalmente os já notificados no perímetro; do retrofit total e do consórcio imobiliário.</p>
+      <br>
+      
+      <p>Os novos instrumentos urbanos aproximam as cidades brasileiras de casos de sucesso como Paris, Barcelona e San Francisco que se utilizam de instrumentos de inovação urbana específicos muitas vezes associados às PPPs Urbanas, há muito tempo com sucesso: pode-se alavancar um desejável processo de ‘pequenas operações urbanas’, mais ágeis, rápidas e eﬁcientes e próximas da vida quotidiana, com maior potencial de êxito. São oportunidades onde a reabilitação urbana é viabilizada por um espaço compacto, multifuncional, socialmente integrador. Habitação social, parques, equipamentos coletivos e empreendimentos diversos, enfim, são inúmeras as possibilidades e tudo isto pode estar associado ao projeto que demande a desapropriação em um projeto público, além de áreas privadas que tenham projeto especíﬁco de requaliﬁcação para realização da justa distribuição dos ônus e bônus da urbanização. </p>
+      <br>
+      
+      <p>A modelagem aqui apresentada foi desenvolvida com base nesses instrumentos para uma região da área central de São Paulo. O objetivo é usar a oportunidade dos novos instrumentos urbanos para lançar um modelo de arquitetura e urbanismo que agregue inovação ao mercado e gere a desejável urbanidade em nossas áreas centrais. A Quadra Modelo é um complexo multifuncional, com fruição urbana, adensamento residencial, usos diversificados, retrofit de edificação pré-existente, equipamento âncora, fachadas ativas e edifícios híbridos junto ao eixo de mobilidade.</p>
+      <br>
+
+      <strong>Autores:</strong> Carlos Leite, Bernardo Chezzi 
+      <br>
+      
+      <strong>Projeto:</strong> STUCHI &amp; LEITE PROJETOS
+      <br>
+      
+      <strong>Equipe:</strong> Fabiana Stuchi, Danilo Bochini, Francisco Costardi, Jaime Vega, Daniela Mello
+    </div>
+
+        <p class="popup__data"></p>
+      </div>
+
+      <div class="popup__portfolio g-gap">
+        <img class="popup__img popup__img--thumb" width="600" height="400" opentozoom src="/assets/projetos/urb_18_instrumentos_urbanos_inovadores_ppps_urbanos_piu/fig_06_perspectiva.png" loading="lazy" alt="Instrumentos Urbanos Inovadores">
+
+        <div class="popup__grid g-gap">
+          <img class="popup__img" src="/assets/projetos/urb_18_instrumentos_urbanos_inovadores_ppps_urbanos_piu/fig_07_perspectiva.png" width="300" height="300" opentozoom loading="lazy" alt="Instrumentos Urbanos Inovadores"><img class="popup__img" src="/assets/projetos/urb_18_instrumentos_urbanos_inovadores_ppps_urbanos_piu/fig_08_perspectiva.png" width="300" height="300" opentozoom loading="lazy" alt="Instrumentos Urbanos Inovadores"><img class="popup__img" src="/assets/projetos/urb_18_instrumentos_urbanos_inovadores_ppps_urbanos_piu/fig_01_instrumentos_urbanos_depois.png" width="300" height="300" opentozoom loading="lazy" alt="Instrumentos Urbanos Inovadores"><img class="popup__img" src="/assets/projetos/urb_18_instrumentos_urbanos_inovadores_ppps_urbanos_piu/fig_02_instrumentos_urbanos_antes.png" width="300" height="300" opentozoom loading="lazy" alt="Instrumentos Urbanos Inovadores"><img class="popup__img" src="/assets/projetos/urb_18_instrumentos_urbanos_inovadores_ppps_urbanos_piu/fig_03_queremos.png" width="300" height="300" opentozoom loading="lazy" alt="Instrumentos Urbanos Inovadores"><img class="popup__img" src="/assets/projetos/urb_18_instrumentos_urbanos_inovadores_ppps_urbanos_piu/fig_04_esquema.png" width="300" height="300" opentozoom loading="lazy" alt="Instrumentos Urbanos Inovadores"><img class="popup__img" src="/assets/projetos/urb_18_instrumentos_urbanos_inovadores_ppps_urbanos_piu/fig_05_diagrama.png" width="300" height="300" opentozoom loading="lazy" alt="Instrumentos Urbanos Inovadores">
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+<script type="module">
+// Caminhos absolutos: este script também roda nas páginas de cada projeto (/projetos/<slug>/)
+import { data_projetos } from '/datas/data_projects.js'
+import { openPopup, setupPopup } from '/components/popup.js'
+import { loadImages } from '/main.js'
+import { attributesNames } from '/constants/constants.js'
+import { verififyHashToOpenPopup } from '/communs/urls.js'
+import { projectPath } from '/communs/slug.js'
+
+
+// ===== ONMOUNTED =====
+document.addEventListener('DOMContentLoaded', () => {
+  initHTMLGrid('todos')
+
+  // Página de um projeto: o popup já vem no HTML, só falta ligar os comportamentos
+  const popupDaPagina = document.getElementById('popupcontent')
+  if (popupDaPagina) setupPopup(popupDaPagina)
+  else verififyHashToOpenPopup(data_projetos)
+})
+
+// Botão "voltar" do navegador com o popup aberto: fecha o popup
+// Botão "avançar" para o endereço de um projeto: abre o popup dele
+window.addEventListener('popstate', () => {
+  const popupAberto = document.querySelector('#popupcontent:not(.slowFade--close)')
+  const projeto = data_projetos.find(obj => projectPath(obj) === location.pathname)
+
+  if (popupAberto && !projeto) popupAberto.querySelector('.popup__close')?.click()
+  if (!popupAberto && projeto) openPopup(data_projetos, Number(projeto.id))
+})
+
+
+// ===== VARIABLES =====
+const elGrid = document.getElementById('grid')
+const typeInput = document.getElementById('typeInput')
+const filtersBtns = document.querySelectorAll('.filter__btn')
+
+
+// ===== METHODS =====
+const initHTMLGrid = (category) => {
+
+  elGrid.innerHTML = ''
+  typeInput.value = ''
+  elGrid.scrollTop = 0;
+  
+  let dataGrid = []
+  if (category === 'todos') dataGrid = data_projetos
+  if (category === 'arquitetura') dataGrid = data_projetos.filter(obj => obj.type === 'arquitetura')
+  if (category === 'urbanismo') dataGrid = data_projetos.filter(obj => obj.type === 'urbanismo')
+
+  dataGrid.forEach((obj, index) => {
+    // Link de verdade para a página do projeto (o Google segue; Ctrl+clique abre em outra aba).
+    // No clique normal, abre o popup como sempre.
+    const elThumb = document.createElement('a')
+    elThumb.href = projectPath(obj)
+    elThumb.classList.add('grid__btn')
+    elThumb.setAttribute('type', obj.type)
+    elThumb.setAttribute(attributesNames.projectId, obj.id)
+    if (obj.imgSizeClass) elThumb.classList.add(obj.imgSizeClass)
+
+    elThumb.innerHTML = `
+      <div class="g-hover g-hover__line-height">
+        <p>${obj.title}</p>
+        <p class="g-hover__type">${obj.type}</p>
+      </div>
+      <img class="grid__img" width="300" height="300" src="/assets/${obj.imagesPaths[0]}" loading="lazy" alt="${obj.title}">
+      <p class="g-grid__mobile">${obj.title}</p>
+    `
+
+    elThumb?.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return
+      event.preventDefault()
+      openPopup(data_projetos, event)
+    })
+    elGrid?.appendChild(elThumb)
+  })
+
+  loadImages(document.querySelectorAll('img'))
+
+  filtersLogics()
+}
+
+const filterGrid_byTyping = (input) => {
+  const val = normalizeStr(input.target.value)
+
+  const gridBtn = document.querySelectorAll('.grid__btn')
+  gridBtn?.forEach(obj => {
+    const title = obj.querySelector('.g-hover')?.textContent ?? ''
+    handleVisibility(obj, normalizeStr(title).includes(val))
+  })
+}
+
+const filterGrid_byButtons = (event) => {
+  document.querySelector('[activeFilter]')?.removeAttribute('activeFilter')
+  event.currentTarget?.setAttribute('activeFilter', '')
+  
+  const filterParam = event.currentTarget?.getAttribute('data-filter')
+  initHTMLGrid(filterParam)
+
+  const gridBtn = document.querySelectorAll('.grid__btn')
+  gridBtn?.forEach(obj => handleVisibility(obj, obj.getAttribute('type') == filterParam || filterParam == 'todos'))
+}
+
+const filtersLogics = () => {
+  typeInput?.removeEventListener('input', filterGrid_byTyping)
+  typeInput?.addEventListener('input', filterGrid_byTyping)
+  filtersBtns?.forEach(obj => obj.removeEventListener('click', filterGrid_byButtons))
+  filtersBtns?.forEach(obj => obj.addEventListener('click', filterGrid_byButtons))
+}
+
+const handleVisibility = (obj, validation) => obj.style.display = validation ? 'block' : 'none'
+
+const normalizeStr = (str) => str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+
+</script>
+</html>

@@ -1,11 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>STUCHI & LEITE - Projetos</title>
+  <link rel="icon" href="/assets/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/style/global.css">
   <script type="module" src="/main.js"></script>
+
+  <!-- SEO:INICIO (nas páginas de cada projeto, este bloco e o <title> são trocados por scripts/gerar-paginas-projetos.mjs) -->
+  <meta name="description" content="Projetos de arquitetura, interiores, urbanismo e desenvolvimento urbano da Stuchi & Leite: residências, edifícios institucionais, masterplans, planos diretores e distritos de inovação.">
+  <link rel="canonical" href="https://www.stuchileite.com/projetos.html">
+  <meta property="og:title" content="STUCHI &amp; LEITE - Projetos">
+  <meta property="og:description" content="Projetos de arquitetura, interiores, urbanismo e desenvolvimento urbano da Stuchi & Leite: residências, edifícios institucionais, masterplans, planos diretores e distritos de inovação.">
+  <meta property="og:image" content="https://www.stuchileite.com/assets/carrossel/otimizadas/fig_17_foto_gravata.jpg">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1258">
+  <meta property="og:url" content="https://www.stuchileite.com/projetos.html">
+  <meta property="og:site_name" content="stuchileite">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- SEO:FIM -->
 </head>
 
 <style>
@@ -22,7 +39,9 @@
   width: calc(100% - 200px);
 }
 .grid__btn {
-  position: relative; 
+  display: block;
+  position: relative;
+  color: inherit;
   cursor: pointer;
   overflow: hidden;
   margin-bottom: 14px;
@@ -157,20 +176,37 @@
       <div class="grid g-gap" id="grid"></div>
     </main>
   </div>
+  <!-- POPUP:PROJETO (nas páginas de cada projeto, o popup já vem escrito aqui) -->
 </body>
 
 <script type="module">
+// Caminhos absolutos: este script também roda nas páginas de cada projeto (/projetos/<slug>/)
 import { data_projetos } from '/datas/data_projects.js'
-import { openPopup } from '/components/popup.js'
-import { loadImages } from './main.js'
+import { openPopup, setupPopup } from '/components/popup.js'
+import { loadImages } from '/main.js'
 import { attributesNames } from '/constants/constants.js'
-import { verififyHashToOpenPopup } from './communs/urls.js'
+import { verififyHashToOpenPopup } from '/communs/urls.js'
+import { projectPath } from '/communs/slug.js'
 
 
 // ===== ONMOUNTED =====
 document.addEventListener('DOMContentLoaded', () => {
   initHTMLGrid('todos')
-  verififyHashToOpenPopup(data_projetos)
+
+  // Página de um projeto: o popup já vem no HTML, só falta ligar os comportamentos
+  const popupDaPagina = document.getElementById('popupcontent')
+  if (popupDaPagina) setupPopup(popupDaPagina)
+  else verififyHashToOpenPopup(data_projetos)
+})
+
+// Botão "voltar" do navegador com o popup aberto: fecha o popup
+// Botão "avançar" para o endereço de um projeto: abre o popup dele
+window.addEventListener('popstate', () => {
+  const popupAberto = document.querySelector('#popupcontent:not(.slowFade--close)')
+  const projeto = data_projetos.find(obj => projectPath(obj) === location.pathname)
+
+  if (popupAberto && !projeto) popupAberto.querySelector('.popup__close')?.click()
+  if (!popupAberto && projeto) openPopup(data_projetos, Number(projeto.id))
 })
 
 
@@ -193,7 +229,10 @@ const initHTMLGrid = (category) => {
   if (category === 'urbanismo') dataGrid = data_projetos.filter(obj => obj.type === 'urbanismo')
 
   dataGrid.forEach((obj, index) => {
-    const elThumb = document.createElement('div')
+    // Link de verdade para a página do projeto (o Google segue; Ctrl+clique abre em outra aba).
+    // No clique normal, abre o popup como sempre.
+    const elThumb = document.createElement('a')
+    elThumb.href = projectPath(obj)
     elThumb.classList.add('grid__btn')
     elThumb.setAttribute('type', obj.type)
     elThumb.setAttribute(attributesNames.projectId, obj.id)
@@ -208,7 +247,11 @@ const initHTMLGrid = (category) => {
       <p class="g-grid__mobile">${obj.title}</p>
     `
 
-    elThumb?.addEventListener('click', (event) => openPopup(data_projetos, event))
+    elThumb?.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return
+      event.preventDefault()
+      openPopup(data_projetos, event)
+    })
     elGrid?.appendChild(elThumb)
   })
 

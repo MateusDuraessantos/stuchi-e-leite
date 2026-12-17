@@ -82,7 +82,14 @@ Procedimento recomendado:
     }
   ```
 
-  6. Salve e verifique
+  6. **Gere as páginas dos projetos** <br>
+    Cada projeto tem uma página própria (ex.: /projetos/apartamento-gravata/), usada pelo Google e pelas prévias de link no WhatsApp/LinkedIn. Essas páginas e o sitemap.xml são gerados a partir do data_projects.js. Sempre que adicionar, remover ou editar um projeto (ou alterar o projetos.html), rode na raiz do repositório:
+      ```bash
+      node scripts/gerar-paginas-projetos.mjs
+      ```
+    Não edite os arquivos dentro de public/projetos/ à mão: eles são recriados toda vez que o script roda. O endereço de cada projeto vem do título (sem acentos e com hífens), então mudar o título muda o endereço.
+
+  7. Salve e verifique
 
 ---
 
@@ -102,6 +109,7 @@ Para atualizar o projeto online usando Firebase Hosting, siga estes passos:
 
   4. **Atualize seu projeto local** <br>
      Faça todas as alterações necessárias localmente (HTML, CSS, JS ou imagens) e salve.
+     Se mexeu em projetos, rode antes `node scripts/gerar-paginas-projetos.mjs` (veja a seção de manutenção).
 
   5. **Faça o deploy do projeto atualizado** <br>
       ```bash

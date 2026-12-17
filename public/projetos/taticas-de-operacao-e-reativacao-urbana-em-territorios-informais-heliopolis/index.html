@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<!-- Página gerada por scripts/gerar-paginas-projetos.mjs. Não edite este arquivo: edite public/projetos.html ou public/datas/data_projects.js e rode o script de novo. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Táticas de Operação e Reativação Urbana em Territórios Informais — Heliópolis | STUCHI &amp; LEITE</title>
+  <link rel="icon" href="/assets/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style/global.css">
+  <script type="module" src="/main.js"></script>
+
+  <meta name="description" content="O trabalho desenvolvido em Heliópolis, maior território informal de São Paulo, com cerca de 100 mil habitantes distribuídos em 1 milhão de metros…">
+  <link rel="canonical" href="https://www.stuchileite.com/projetos/taticas-de-operacao-e-reativacao-urbana-em-territorios-informais-heliopolis/">
+  <meta property="og:title" content="Táticas de Operação e Reativação Urbana em Territórios Informais — Heliópolis | STUCHI &amp; LEITE">
+  <meta property="og:description" content="O trabalho desenvolvido em Heliópolis, maior território informal de São Paulo, com cerca de 100 mil habitantes distribuídos em 1 milhão de metros…">
+  <meta property="og:image" content="https://www.stuchileite.com/assets/projetos/urb_07_toru_heliopolis/fig_05_toru_heliopolis.jpg">
+  <meta property="og:url" content="https://www.stuchileite.com/projetos/taticas-de-operacao-e-reativacao-urbana-em-territorios-informais-heliopolis/">
+  <meta property="og:site_name" content="stuchileite">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://www.stuchileite.com/"},{"@type":"ListItem","position":2,"name":"Projetos","item":"https://www.stuchileite.com/projetos.html"},{"@type":"ListItem","position":3,"name":"Táticas de Operação e Reativação Urbana em Territórios Informais — Heliópolis","item":"https://www.stuchileite.com/projetos/taticas-de-operacao-e-reativacao-urbana-em-territorios-informais-heliopolis/"}]}</script>
+</head>
+
+<style>
+#body-scroll {
+  height: calc(100vh - 178px) !important; 
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 20vw;
+  grid-auto-flow: dense;
+  height: 100%;
+  margin: auto;
+  width: calc(100% - 200px);
+}
+.grid__btn {
+  display: block;
+  position: relative;
+  color: inherit;
+  cursor: pointer;
+  overflow: hidden;
+  margin-bottom: 14px;
+  -webkit-tap-highlight-color: transparent;
+}
+.grid__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: top;
+}
+.grid--col1 {
+  grid-column: span 1;
+  grid-row: span 2;
+}
+.grid--col2 {
+  grid-column: span 2;
+}
+.grid--col3 {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+/* filter */
+.filter {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  background: white;
+}
+.filter__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(100% - 200px);
+  padding-bottom: 12px;
+  margin: 22px 0 34px 0;
+  padding-right: 10px;
+}
+.filter__buttons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.filter__btn {
+  position: relative;
+  font-weight: 400;
+  font-size: 16px;
+  transition: .3s;
+  color: black;
+  -webkit-tap-highlight-color: transparent;
+}
+.filter__btn::before {
+  content: '';
+  position: absolute;
+  top: calc(100% - 1px);
+  transition: .3s;
+  width: 100%;
+  border-bottom: 2px solid transparent;
+}
+[activeFilter].filter__btn {
+  color: var(--vermelho_00) !important;
+} 
+[activeFilter].filter__btn::before {
+  content: '';
+  position: absolute;
+  top: calc(100% - 1px);
+  width: 100%;
+  border-bottom: 2px solid var(--vermelho_00);
+}
+.filter__btn:hover {
+  color: var(--vermelho_00);
+  transition: .3s;
+}
+.filter__text {
+  border: 1px solid black;
+  height: 30px;
+  padding: 0 14px;
+  width: 240px;
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 0;
+}
+@media screen and (min-width: 1400px) {
+  .grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+@media screen and (max-width: 1000px) {
+  .grid__img {
+    height: calc(100% - 28px);
+  }
+  .filter {
+    top: 50px;
+  }
+  .filter {
+    height: auto;
+  }
+  .filter__container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0;
+    padding-bottom: 12px;
+    width: calc(100% - 20px);
+    margin: 0;
+  }
+  .grid {
+    width: calc(100% - 20px);
+    display: flex;
+    flex-direction: column;
+  }
+  .filter__btn {
+    font-size: 14px;
+  }
+}
+</style>
+
+<body>
+  <div class="filter">
+    <div class="filter__container">
+      <div class="filter__buttons">
+        <button class="filter__btn" data-filter="todos" activeFilter>Todos</button>
+        <button class="filter__btn" data-filter="arquitetura">Arquitetura</button>
+        <button class="filter__btn" data-filter="urbanismo">Urbanismo</button>
+      </div>
+      <input class="filter__text" type="text" id="typeInput" placeholder="Pesquisar">
+    </div>
+  </div>
+
+  <div id="body-scroll">
+    <main>
+      <div class="grid g-gap" id="grid"></div>
+    </main>
+  </div>
+  <div class="popup slowFade--open" id="popupcontent" closable="true">
+    <div class="popup__content">
+      <button class="popup__close" closable="true" aria-label="Fechar popup">✕</button>
+      <div class="popup__container">
+        <h1 class="popup__title">Táticas de Operação e Reativação Urbana em Territórios Informais — Heliópolis</h1>
+
+        <details class="collapse collapse--mobile" open>
+          <summary class="collapse__summary"></summary>
+
+          <div class="collapse__content">
+            <div class="collapse__inner">
+              <div class="popup__descricao">
+      <p>O trabalho desenvolvido em Heliópolis, maior território informal de São Paulo, com cerca de 100 mil habitantes distribuídos em 1 milhão de metros quadrados, integra as pesquisas do <strong>Laboratório de Co-criação em Territórios Informais (LCCTI)</strong>, coordenado pelo professor <strong>Carlos Leite</strong> na Universidade Presbiteriana Mackenzie desde 2011. Vinculado ao grupo de pesquisa Megacidades e Desenvolvimento Sustentável, o laboratório atua em colaboração com instituições internacionais como a <strong>Parsons The New School (Nova York), a Amsterdam Academy of Arts School of Urbanism, a ETEC Heliópolis e a ONG Cedeca Casadez</strong>.</p>
+      <br>
+
+      <p>Inserido em um contexto global marcado pela emergência de práticas criativas e estratégias de microplanejamento urbano aplicadas a territórios informais, o LCCTI busca novas formas de compreender e intervir nesses ambientes. O trabalho parte do mapeamento e da análise de experiências locais que promovem a ressignificação dos chamados <strong>territórios híbrido</strong>s — zonas limítrofes entre a cidade formal e a informal — com o objetivo de construir uma reflexão conceitual e prática sobre reativação urbana.</p>
+      <br>
+
+      <p>A proposta ultrapassa a dimensão habitacional ao investigar <strong>instrumentos de cocriação espacial</strong> que envolvam diretamente a comunidade na produção de seus próprios futuros urbanos. Entre os exemplos mais expressivos dessa abordagem está o projeto “<strong>SimCity Heliópolis</strong>”, coordenado pela professora <strong>Daniela Getlinger</strong>, que adota a lógica de um jogo de simulação para, de forma participativa, compor cenários possíveis de transformação urbana junto aos moradores.</p>
+      <br>
+
+      <p>O conjunto desses trabalhos, reconhecido internacionalmente, foi apresentado na <strong>Bienal de Arquitetura de Roterdã (2011)</strong> e em palestras na <strong>Amsterdam Academy of Arts, Parsons The New School, Columbia University, New York University (NYU) e CUNY,</strong> consolidando-se como referência no debate sobre inovação e participação em territórios informais.</p>
+    </div>
+            </div>
+          </div>
+        </details>
+
+        <div class="popup__descricao collapse--desktop">
+      <p>O trabalho desenvolvido em Heliópolis, maior território informal de São Paulo, com cerca de 100 mil habitantes distribuídos em 1 milhão de metros quadrados, integra as pesquisas do <strong>Laboratório de Co-criação em Territórios Informais (LCCTI)</strong>, coordenado pelo professor <strong>Carlos Leite</strong> na Universidade Presbiteriana Mackenzie desde 2011. Vinculado ao grupo de pesquisa Megacidades e Desenvolvimento Sustentável, o laboratório atua em colaboração com instituições internacionais como a <strong>Parsons The New School (Nova York), a Amsterdam Academy of Arts School of Urbanism, a ETEC Heliópolis e a ONG Cedeca Casadez</strong>.</p>
+      <br>
+
+      <p>Inserido em um contexto global marcado pela emergência de práticas criativas e estratégias de microplanejamento urbano aplicadas a territórios informais, o LCCTI busca novas formas de compreender e intervir nesses ambientes. O trabalho parte do mapeamento e da análise de experiências locais que promovem a ressignificação dos chamados <strong>territórios híbrido</strong>s — zonas limítrofes entre a cidade formal e a informal — com o objetivo de construir uma reflexão conceitual e prática sobre reativação urbana.</p>
+      <br>
+
+      <p>A proposta ultrapassa a dimensão habitacional ao investigar <strong>instrumentos de cocriação espacial</strong> que envolvam diretamente a comunidade na produção de seus próprios futuros urbanos. Entre os exemplos mais expressivos dessa abordagem está o projeto “<strong>SimCity Heliópolis</strong>”, coordenado pela professora <strong>Daniela Getlinger</strong>, que adota a lógica de um jogo de simulação para, de forma participativa, compor cenários possíveis de transformação urbana junto aos moradores.</p>
+      <br>
+
+      <p>O conjunto desses trabalhos, reconhecido internacionalmente, foi apresentado na <strong>Bienal de Arquitetura de Roterdã (2011)</strong> e em palestras na <strong>Amsterdam Academy of Arts, Parsons The New School, Columbia University, New York University (NYU) e CUNY,</strong> consolidando-se como referência no debate sobre inovação e participação em territórios informais.</p>
+    </div>
+
+        <p class="popup__data"></p>
+      </div>
+
+      <div class="popup__portfolio g-gap">
+        <img class="popup__img popup__img--thumb" width="600" height="400" opentozoom src="/assets/projetos/urb_07_toru_heliopolis/fig_05_toru_heliopolis.jpg" loading="lazy" alt="Táticas de Operação e Reativação Urbana em Territórios Informais — Heliópolis">
+
+        <div class="popup__grid g-gap">
+          <img class="popup__img" src="/assets/projetos/urb_07_toru_heliopolis/fig_03_toru_heliopolis.jpg" width="300" height="300" opentozoom loading="lazy" alt="Táticas de Operação e Reativação Urbana em Territórios Informais — Heliópolis"><img class="popup__img" src="/assets/projetos/urb_07_toru_heliopolis/fig_04_toru_heliopolis.jpg" width="300" height="300" opentozoom loading="lazy" alt="Táticas de Operação e Reativação Urbana em Territórios Informais — Heliópolis"><img class="popup__img" src="/assets/projetos/urb_07_toru_heliopolis/fig_06_toru_heliopolis.jpg" width="300" height="300" opentozoom loading="lazy" alt="Táticas de Operação e Reativação Urbana em Territórios Informais — Heliópolis"><img class="popup__img" src="/assets/projetos/urb_07_toru_heliopolis/fig_07_toru_heliopolis.jpg" width="300" height="300" opentozoom loading="lazy" alt="Táticas de Operação e Reativação Urbana em Territórios Informais — Heliópolis"><img class="popup__img" src="/assets/projetos/urb_07_toru_heliopolis/fig_08_toru_heliopolis.jpg" width="300" height="300" opentozoom loading="lazy" alt="Táticas de Operação e Reativação Urbana em Territórios Informais — Heliópolis"><img class="popup__img" src="/assets/projetos/urb_07_toru_heliopolis/fig_09_toru_heliopolis.jpg" width="300" height="300" opentozoom loading="lazy" alt="Táticas de Operação e Reativação Urbana em Territórios Informais — Heliópolis"><img class="popup__img" src="/assets/projetos/urb_07_toru_heliopolis/fig_10_toru_heliopolis.jpg" width="300" height="300" opentozoom loading="lazy" alt="Táticas de Operação e Reativação Urbana em Territórios Informais — Heliópolis"><img class="popup__img" src="/assets/projetos/urb_07_toru_heliopolis/fig_15_toru_heliopolis.jpg" width="300" height="300" opentozoom loading="lazy" alt="Táticas de Operação e Reativação Urbana em Territórios Informais — Heliópolis"><img class="popup__img" src="/assets/projetos/urb_07_toru_heliopolis/fig_16_toru_heliopolis.jpg" width="300" height="300" opentozoom loading="lazy" alt="Táticas de Operação e Reativação Urbana em Territórios Informais — Heliópolis"><img class="popup__img" src="/assets/projetos/urb_07_toru_heliopolis/fig_17_toru_heliopolis.jpg" width="300" height="300" opentozoom loading="lazy" alt="Táticas de Operação e Reativação Urbana em Territórios Informais — Heliópolis"><img class="popup__img" src="/assets/projetos/urb_07_toru_heliopolis/fig_18_toru_heliopolis.jpg" width="300" height="300" opentozoom loading="lazy" alt="Táticas de Operação e Reativação Urbana em Territórios Informais — Heliópolis"><img class="popup__img" src="/assets/projetos/urb_07_toru_heliopolis/fig_19_toru_heliopolis.jpg" width="300" height="300" opentozoom loading="lazy" alt="Táticas de Operação e Reativação Urbana em Territórios Informais — Heliópolis"><img class="popup__img" src="/assets/projetos/urb_07_toru_heliopolis/fig_20_toru_heliopolis.jpg" width="300" height="300" opentozoom loading="lazy" alt="Táticas de Operação e Reativação Urbana em Territórios Informais — Heliópolis"><img class="popup__img" src="/assets/projetos/urb_07_toru_heliopolis/fig_01_toru_heliopolis.jpg" width="300" height="300" opentozoom loading="lazy" alt="Táticas de Operação e Reativação Urbana em Territórios Informais — Heliópolis"><img class="popup__img" src="/assets/projetos/urb_07_toru_heliopolis/fig_02_toru_heliopolis.jpg" width="300" height="300" opentozoom loading="lazy" alt="Táticas de Operação e Reativação Urbana em Territórios Informais — Heliópolis"><img class="popup__img" src="/assets/projetos/urb_07_toru_heliopolis/fig_11_toru_heliopolis.jpg" width="300" height="300" opentozoom loading="lazy" alt="Táticas de Operação e Reativação Urbana em Territórios Informais — Heliópolis"><img class="popup__img" src="/assets/projetos/urb_07_toru_heliopolis/fig_12_toru_heliopolis.jpg" width="300" height="300" opentozoom loading="lazy" alt="Táticas de Operação e Reativação Urbana em Territórios Informais — Heliópolis"><img class="popup__img" src="/assets/projetos/urb_07_toru_heliopolis/fig_13_toru_heliopolis.jpg" width="300" height="300" opentozoom loading="lazy" alt="Táticas de Operação e Reativação Urbana em Territórios Informais — Heliópolis"><img class="popup__img" src="/assets/projetos/urb_07_toru_heliopolis/fig_14_toru_heliopolis.jpg" width="300" height="300" opentozoom loading="lazy" alt="Táticas de Operação e Reativação Urbana em Territórios Informais — Heliópolis">
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+<script type="module">
+// Caminhos absolutos: este script também roda nas páginas de cada projeto (/projetos/<slug>/)
+import { data_projetos } from '/datas/data_projects.js'
+import { openPopup, setupPopup } from '/components/popup.js'
+import { loadImages } from '/main.js'
+import { attributesNames } from '/constants/constants.js'
+import { verififyHashToOpenPopup } from '/communs/urls.js'
+import { projectPath } from '/communs/slug.js'
+
+
+// ===== ONMOUNTED =====
+document.addEventListener('DOMContentLoaded', () => {
+  initHTMLGrid('todos')
+
+  // Página de um projeto: o popup já vem no HTML, só falta ligar os comportamentos
+  const popupDaPagina = document.getElementById('popupcontent')
+  if (popupDaPagina) setupPopup(popupDaPagina)
+  else verififyHashToOpenPopup(data_projetos)
+})
+
+// Botão "voltar" do navegador com o popup aberto: fecha o popup
+// Botão "avançar" para o endereço de um projeto: abre o popup dele
+window.addEventListener('popstate', () => {
+  const popupAberto = document.querySelector('#popupcontent:not(.slowFade--close)')
+  const projeto = data_projetos.find(obj => projectPath(obj) === location.pathname)
+
+  if (popupAberto && !projeto) popupAberto.querySelector('.popup__close')?.click()
+  if (!popupAberto && projeto) openPopup(data_projetos, Number(projeto.id))
+})
+
+
+// ===== VARIABLES =====
+const elGrid = document.getElementById('grid')
+const typeInput = document.getElementById('typeInput')
+const filtersBtns = document.querySelectorAll('.filter__btn')
+
+
+// ===== METHODS =====
+const initHTMLGrid = (category) => {
+
+  elGrid.innerHTML = ''
+  typeInput.value = ''
+  elGrid.scrollTop = 0;
+  
+  let dataGrid = []
+  if (category === 'todos') dataGrid = data_projetos
+  if (category === 'arquitetura') dataGrid = data_projetos.filter(obj => obj.type === 'arquitetura')
+  if (category === 'urbanismo') dataGrid = data_projetos.filter(obj => obj.type === 'urbanismo')
+
+  dataGrid.forEach((obj, index) => {
+    // Link de verdade para a página do projeto (o Google segue; Ctrl+clique abre em outra aba).
+    // No clique normal, abre o popup como sempre.
+    const elThumb = document.createElement('a')
+    elThumb.href = projectPath(obj)
+    elThumb.classList.add('grid__btn')
+    elThumb.setAttribute('type', obj.type)
+    elThumb.setAttribute(attributesNames.projectId, obj.id)
+    if (obj.imgSizeClass) elThumb.classList.add(obj.imgSizeClass)
+
+    elThumb.innerHTML = `
+      <div class="g-hover g-hover__line-height">
+        <p>${obj.title}</p>
+        <p class="g-hover__type">${obj.type}</p>
+      </div>
+      <img class="grid__img" width="300" height="300" src="/assets/${obj.imagesPaths[0]}" loading="lazy" alt="${obj.title}">
+      <p class="g-grid__mobile">${obj.title}</p>
+    `
+
+    elThumb?.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return
+      event.preventDefault()
+      openPopup(data_projetos, event)
+    })
+    elGrid?.appendChild(elThumb)
+  })
+
+  loadImages(document.querySelectorAll('img'))
+
+  filtersLogics()
+}
+
+const filterGrid_byTyping = (input) => {
+  const val = normalizeStr(input.target.value)
+
+  const gridBtn = document.querySelectorAll('.grid__btn')
+  gridBtn?.forEach(obj => {
+    const title = obj.querySelector('.g-hover')?.textContent ?? ''
+    handleVisibility(obj, normalizeStr(title).includes(val))
+  })
+}
+
+const filterGrid_byButtons = (event) => {
+  document.querySelector('[activeFilter]')?.removeAttribute('activeFilter')
+  event.currentTarget?.setAttribute('activeFilter', '')
+  
+  const filterParam = event.currentTarget?.getAttribute('data-filter')
+  initHTMLGrid(filterParam)
+
+  const gridBtn = document.querySelectorAll('.grid__btn')
+  gridBtn?.forEach(obj => handleVisibility(obj, obj.getAttribute('type') == filterParam || filterParam == 'todos'))
+}
+
+const filtersLogics = () => {
+  typeInput?.removeEventListener('input', filterGrid_byTyping)
+  typeInput?.addEventListener('input', filterGrid_byTyping)
+  filtersBtns?.forEach(obj => obj.removeEventListener('click', filterGrid_byButtons))
+  filtersBtns?.forEach(obj => obj.addEventListener('click', filterGrid_byButtons))
+}
+
+const handleVisibility = (obj, validation) => obj.style.display = validation ? 'block' : 'none'
+
+const normalizeStr = (str) => str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+
+</script>
+</html>

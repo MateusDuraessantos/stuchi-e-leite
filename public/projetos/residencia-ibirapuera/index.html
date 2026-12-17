@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<!-- Página gerada por scripts/gerar-paginas-projetos.mjs. Não edite este arquivo: edite public/projetos.html ou public/datas/data_projects.js e rode o script de novo. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Residência Ibirapuera | STUCHI &amp; LEITE</title>
+  <link rel="icon" href="/assets/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style/global.css">
+  <script type="module" src="/main.js"></script>
+
+  <meta name="description" content="Projeto de design de interiores com escopo voltado à seleção de mobiliário, tapetes e iluminação, bem como ao desenho de marcenaria sob medida. Não…">
+  <link rel="canonical" href="https://www.stuchileite.com/projetos/residencia-ibirapuera/">
+  <meta property="og:title" content="Residência Ibirapuera | STUCHI &amp; LEITE">
+  <meta property="og:description" content="Projeto de design de interiores com escopo voltado à seleção de mobiliário, tapetes e iluminação, bem como ao desenho de marcenaria sob medida. Não…">
+  <meta property="og:image" content="https://www.stuchileite.com/assets/projetos/arq_13_residencia_ibirapuera/arq_13_para_publicar/fig_03_foto_residencia_ibirapuera.jpg">
+  <meta property="og:url" content="https://www.stuchileite.com/projetos/residencia-ibirapuera/">
+  <meta property="og:site_name" content="stuchileite">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://www.stuchileite.com/"},{"@type":"ListItem","position":2,"name":"Projetos","item":"https://www.stuchileite.com/projetos.html"},{"@type":"ListItem","position":3,"name":"Residência Ibirapuera","item":"https://www.stuchileite.com/projetos/residencia-ibirapuera/"}]}</script>
+</head>
+
+<style>
+#body-scroll {
+  height: calc(100vh - 178px) !important; 
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 20vw;
+  grid-auto-flow: dense;
+  height: 100%;
+  margin: auto;
+  width: calc(100% - 200px);
+}
+.grid__btn {
+  display: block;
+  position: relative;
+  color: inherit;
+  cursor: pointer;
+  overflow: hidden;
+  margin-bottom: 14px;
+  -webkit-tap-highlight-color: transparent;
+}
+.grid__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: top;
+}
+.grid--col1 {
+  grid-column: span 1;
+  grid-row: span 2;
+}
+.grid--col2 {
+  grid-column: span 2;
+}
+.grid--col3 {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+/* filter */
+.filter {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  background: white;
+}
+.filter__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(100% - 200px);
+  padding-bottom: 12px;
+  margin: 22px 0 34px 0;
+  padding-right: 10px;
+}
+.filter__buttons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.filter__btn {
+  position: relative;
+  font-weight: 400;
+  font-size: 16px;
+  transition: .3s;
+  color: black;
+  -webkit-tap-highlight-color: transparent;
+}
+.filter__btn::before {
+  content: '';
+  position: absolute;
+  top: calc(100% - 1px);
+  transition: .3s;
+  width: 100%;
+  border-bottom: 2px solid transparent;
+}
+[activeFilter].filter__btn {
+  color: var(--vermelho_00) !important;
+} 
+[activeFilter].filter__btn::before {
+  content: '';
+  position: absolute;
+  top: calc(100% - 1px);
+  width: 100%;
+  border-bottom: 2px solid var(--vermelho_00);
+}
+.filter__btn:hover {
+  color: var(--vermelho_00);
+  transition: .3s;
+}
+.filter__text {
+  border: 1px solid black;
+  height: 30px;
+  padding: 0 14px;
+  width: 240px;
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 0;
+}
+@media screen and (min-width: 1400px) {
+  .grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+@media screen and (max-width: 1000px) {
+  .grid__img {
+    height: calc(100% - 28px);
+  }
+  .filter {
+    top: 50px;
+  }
+  .filter {
+    height: auto;
+  }
+  .filter__container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0;
+    padding-bottom: 12px;
+    width: calc(100% - 20px);
+    margin: 0;
+  }
+  .grid {
+    width: calc(100% - 20px);
+    display: flex;
+    flex-direction: column;
+  }
+  .filter__btn {
+    font-size: 14px;
+  }
+}
+</style>
+
+<body>
+  <div class="filter">
+    <div class="filter__container">
+      <div class="filter__buttons">
+        <button class="filter__btn" data-filter="todos" activeFilter>Todos</button>
+        <button class="filter__btn" data-filter="arquitetura">Arquitetura</button>
+        <button class="filter__btn" data-filter="urbanismo">Urbanismo</button>
+      </div>
+      <input class="filter__text" type="text" id="typeInput" placeholder="Pesquisar">
+    </div>
+  </div>
+
+  <div id="body-scroll">
+    <main>
+      <div class="grid g-gap" id="grid"></div>
+    </main>
+  </div>
+  <div class="popup slowFade--open" id="popupcontent" closable="true">
+    <div class="popup__content">
+      <button class="popup__close" closable="true" aria-label="Fechar popup">✕</button>
+      <div class="popup__container">
+        <h1 class="popup__title">Residência Ibirapuera</h1>
+
+        <details class="collapse collapse--mobile" open>
+          <summary class="collapse__summary"></summary>
+
+          <div class="collapse__content">
+            <div class="collapse__inner">
+              <div class="popup__descricao">
+      <strong>Local:</strong> São Paulo
+      <br>
+      <br>
+      
+      <p>Projeto de design de interiores com escopo voltado à seleção de mobiliário, tapetes e iluminação, bem como ao desenho de marcenaria sob medida. Não fizeram parte do projeto intervenções civis.</p>
+    </div>
+            </div>
+          </div>
+        </details>
+
+        <div class="popup__descricao collapse--desktop">
+      <strong>Local:</strong> São Paulo
+      <br>
+      <br>
+      
+      <p>Projeto de design de interiores com escopo voltado à seleção de mobiliário, tapetes e iluminação, bem como ao desenho de marcenaria sob medida. Não fizeram parte do projeto intervenções civis.</p>
+    </div>
+
+        <p class="popup__data">2011</p>
+      </div>
+
+      <div class="popup__portfolio g-gap">
+        <img class="popup__img popup__img--thumb" width="600" height="400" opentozoom src="/assets/projetos/arq_13_residencia_ibirapuera/arq_13_para_publicar/fig_03_foto_residencia_ibirapuera.jpg" loading="lazy" alt="Residência Ibirapuera">
+
+        <div class="popup__grid g-gap">
+          <img class="popup__img" src="/assets/projetos/arq_13_residencia_ibirapuera/arq_13_para_publicar/fig_04_foto_residencia_ibirapuera.jpg" width="300" height="300" opentozoom loading="lazy" alt="Residência Ibirapuera"><img class="popup__img" src="/assets/projetos/arq_13_residencia_ibirapuera/arq_13_para_publicar/fig_05_foto_residencia_ibirapuera.jpg" width="300" height="300" opentozoom loading="lazy" alt="Residência Ibirapuera"><img class="popup__img" src="/assets/projetos/arq_13_residencia_ibirapuera/arq_13_para_publicar/fig_06_foto_residencia_ibirapuera.jpg" width="300" height="300" opentozoom loading="lazy" alt="Residência Ibirapuera"><img class="popup__img" src="/assets/projetos/arq_13_residencia_ibirapuera/arq_13_para_publicar/fig_07_foto_residencia_ibirapuera.jpg" width="300" height="300" opentozoom loading="lazy" alt="Residência Ibirapuera"><img class="popup__img" src="/assets/projetos/arq_13_residencia_ibirapuera/arq_13_para_publicar/fig_08_foto_residencia_ibirapuera.jpg" width="300" height="300" opentozoom loading="lazy" alt="Residência Ibirapuera"><img class="popup__img" src="/assets/projetos/arq_13_residencia_ibirapuera/arq_13_para_publicar/fig_09_foto_residencia_ibirapuera.jpg" width="300" height="300" opentozoom loading="lazy" alt="Residência Ibirapuera"><img class="popup__img" src="/assets/projetos/arq_13_residencia_ibirapuera/arq_13_para_publicar/fig_01_planta_superior_residencia_ibirapuera.jpg" width="300" height="300" opentozoom loading="lazy" alt="Residência Ibirapuera"><img class="popup__img" src="/assets/projetos/arq_13_residencia_ibirapuera/arq_13_para_publicar/fig_02_planta_terreo_residencia_ibirapuera.jpg" width="300" height="300" opentozoom loading="lazy" alt="Residência Ibirapuera">
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+<script type="module">
+// Caminhos absolutos: este script também roda nas páginas de cada projeto (/projetos/<slug>/)
+import { data_projetos } from '/datas/data_projects.js'
+import { openPopup, setupPopup } from '/components/popup.js'
+import { loadImages } from '/main.js'
+import { attributesNames } from '/constants/constants.js'
+import { verififyHashToOpenPopup } from '/communs/urls.js'
+import { projectPath } from '/communs/slug.js'
+
+
+// ===== ONMOUNTED =====
+document.addEventListener('DOMContentLoaded', () => {
+  initHTMLGrid('todos')
+
+  // Página de um projeto: o popup já vem no HTML, só falta ligar os comportamentos
+  const popupDaPagina = document.getElementById('popupcontent')
+  if (popupDaPagina) setupPopup(popupDaPagina)
+  else verififyHashToOpenPopup(data_projetos)
+})
+
+// Botão "voltar" do navegador com o popup aberto: fecha o popup
+// Botão "avançar" para o endereço de um projeto: abre o popup dele
+window.addEventListener('popstate', () => {
+  const popupAberto = document.querySelector('#popupcontent:not(.slowFade--close)')
+  const projeto = data_projetos.find(obj => projectPath(obj) === location.pathname)
+
+  if (popupAberto && !projeto) popupAberto.querySelector('.popup__close')?.click()
+  if (!popupAberto && projeto) openPopup(data_projetos, Number(projeto.id))
+})
+
+
+// ===== VARIABLES =====
+const elGrid = document.getElementById('grid')
+const typeInput = document.getElementById('typeInput')
+const filtersBtns = document.querySelectorAll('.filter__btn')
+
+
+// ===== METHODS =====
+const initHTMLGrid = (category) => {
+
+  elGrid.innerHTML = ''
+  typeInput.value = ''
+  elGrid.scrollTop = 0;
+  
+  let dataGrid = []
+  if (category === 'todos') dataGrid = data_projetos
+  if (category === 'arquitetura') dataGrid = data_projetos.filter(obj => obj.type === 'arquitetura')
+  if (category === 'urbanismo') dataGrid = data_projetos.filter(obj => obj.type === 'urbanismo')
+
+  dataGrid.forEach((obj, index) => {
+    // Link de verdade para a página do projeto (o Google segue; Ctrl+clique abre em outra aba).
+    // No clique normal, abre o popup como sempre.
+    const elThumb = document.createElement('a')
+    elThumb.href = projectPath(obj)
+    elThumb.classList.add('grid__btn')
+    elThumb.setAttribute('type', obj.type)
+    elThumb.setAttribute(attributesNames.projectId, obj.id)
+    if (obj.imgSizeClass) elThumb.classList.add(obj.imgSizeClass)
+
+    elThumb.innerHTML = `
+      <div class="g-hover g-hover__line-height">
+        <p>${obj.title}</p>
+        <p class="g-hover__type">${obj.type}</p>
+      </div>
+      <img class="grid__img" width="300" height="300" src="/assets/${obj.imagesPaths[0]}" loading="lazy" alt="${obj.title}">
+      <p class="g-grid__mobile">${obj.title}</p>
+    `
+
+    elThumb?.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return
+      event.preventDefault()
+      openPopup(data_projetos, event)
+    })
+    elGrid?.appendChild(elThumb)
+  })
+
+  loadImages(document.querySelectorAll('img'))
+
+  filtersLogics()
+}
+
+const filterGrid_byTyping = (input) => {
+  const val = normalizeStr(input.target.value)
+
+  const gridBtn = document.querySelectorAll('.grid__btn')
+  gridBtn?.forEach(obj => {
+    const title = obj.querySelector('.g-hover')?.textContent ?? ''
+    handleVisibility(obj, normalizeStr(title).includes(val))
+  })
+}
+
+const filterGrid_byButtons = (event) => {
+  document.querySelector('[activeFilter]')?.removeAttribute('activeFilter')
+  event.currentTarget?.setAttribute('activeFilter', '')
+  
+  const filterParam = event.currentTarget?.getAttribute('data-filter')
+  initHTMLGrid(filterParam)
+
+  const gridBtn = document.querySelectorAll('.grid__btn')
+  gridBtn?.forEach(obj => handleVisibility(obj, obj.getAttribute('type') == filterParam || filterParam == 'todos'))
+}
+
+const filtersLogics = () => {
+  typeInput?.removeEventListener('input', filterGrid_byTyping)
+  typeInput?.addEventListener('input', filterGrid_byTyping)
+  filtersBtns?.forEach(obj => obj.removeEventListener('click', filterGrid_byButtons))
+  filtersBtns?.forEach(obj => obj.addEventListener('click', filterGrid_byButtons))
+}
+
+const handleVisibility = (obj, validation) => obj.style.display = validation ? 'block' : 'none'
+
+const normalizeStr = (str) => str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+
+</script>
+</html>

@@ -2,9 +2,11 @@ import { links, tabsIdsSections } from '../constants/constants.js'
 
 export const addHeader = () => {
   const header = document.createElement('header')
+  // O nome do escritório vira o <h1> da página, exceto quando a página já tem um (ex.: 404)
+  const nameTag = document.querySelector('h1') ? 'p' : 'h1'
   header.innerHTML = `
     <div class="header__logo">
-      <p class="header__name">STUCHI<span>&</span>LEITE</p>
+      <${nameTag} class="header__name">STUCHI<span>&</span>LEITE</${nameTag}>
       <p class="header__description">Projetos & Consultoria | Arquitetura e Desenvolvimento Urbano</p>
     </div>
 

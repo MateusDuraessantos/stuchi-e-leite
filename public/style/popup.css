@@ -190,6 +190,9 @@
   overflow: hidden;
   cursor: grab;
   cursor: -webkit-grab;
+  touch-action: none;
+  overscroll-behavior: contain;
+  -webkit-tap-highlight-color: transparent;
 }
 @supports (height: 100dvh) {
   .popup__zoom {

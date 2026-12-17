@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>STUCHI & LEITE</title>
+  <link rel="icon" href="/assets/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/style/global.css">
   <script type="module" src="/main.js"></script>
   
@@ -13,9 +15,57 @@
   <meta property="og:image" content="https://static.wixstatic.com/media/ba8294_64d09f9010fa41729132545d8d26bbd0.png/v1/fit/w_2500,h_1330,al_c/ba8294_64d09f9010fa41729132545d8d26bbd0.png">
   <meta property="og:image:width" content="2500">
   <meta property="og:image:height" content="1330">
-  <meta property="og:url" content="https://www.stuchileite.com">
+  <meta property="og:url" content="https://www.stuchileite.com/">
   <meta property="og:site_name" content="stuchileite">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://www.stuchileite.com/">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": "https://www.stuchileite.com/#organizacao",
+    "name": "Stuchi & Leite Projetos e Consultoria",
+    "alternateName": "Stuchi & Leite",
+    "description": "Arquitetura e Interiores | Desenvolvimento Urbano: Inteligência Territorial, Planos Urbanos Estratégicos, Estruturação e Modelagem Urbana, Masterplans.",
+    "url": "https://www.stuchileite.com/",
+    "logo": "https://www.stuchileite.com/apple-touch-icon.png",
+    "image": "https://www.stuchileite.com/assets/stuch-leite.jpg",
+    "email": "comunicacao@stuchileite.com",
+    "telephone": "+55 11 2589-8019",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rua Marquês de Itu, 837, cj. 11",
+      "addressLocality": "São Paulo",
+      "addressRegion": "SP",
+      "addressCountry": "BR"
+    },
+    "areaServed": "BR",
+    "knowsAbout": ["Arquitetura", "Arquitetura de Interiores", "Urbanismo", "Desenvolvimento Urbano", "Planos Urbanos Estratégicos", "Masterplans"],
+    "founder": [
+      {
+        "@type": "Person",
+        "name": "Fabiana Stuchi",
+        "jobTitle": "Arquiteta e Urbanista, sócia fundadora"
+      },
+      {
+        "@type": "Person",
+        "name": "Carlos Leite",
+        "jobTitle": "Arquiteto e Urbanista, sócio fundador",
+        "sameAs": [
+          "https://www.instagram.com/carlos_leite_urbanista/",
+          "https://www.linkedin.com/in/carlos-leite-5408289/"
+        ]
+      }
+    ],
+    "sameAs": [
+      "https://www.instagram.com/stuchileite/",
+      "https://www.linkedin.com/company/stuchi-leite-projetos-consultoria-arquitetura-e-urbanismo/"
+    ]
+  }
+  </script>
 </head>
 
 <style>
@@ -27,6 +77,9 @@
   height: calc(100vh - 80px);
   background: white;
   overflow: hidden;
+  touch-action: pan-y; /* Rolagem vertical fica com o navegador; o arraste horizontal é tratado no JS */
+  -webkit-user-select: none;
+  user-select: none;
 }
 @supports (height: 100dvh) {
   .carrossel {
@@ -81,7 +134,9 @@
   z-index: 3;
 }
 .carrossel__section {
-  position: relative;
+  position: absolute;
+  top: 0;
+  left: 0;
   display: none;
   overflow: hidden;
   width: 100%;
@@ -106,6 +161,8 @@
   height: 100%;
   object-fit: cover;
 }
+/* Seções na tela: a ativa e, durante uma troca, as que estão entrando ou saindo.
+   O movimento é feito pelo JS (carousel_goTo), para poder mudar de direção no meio. */
 .carrossel__section.carrossel__section--ativa {
   display: block;
 }
@@ -127,25 +184,6 @@
 .carrossel__button--ativa span, .carrossel__btn:hover span {
   transition: .3s;
   background: #D9D9D9;
-}
-.carrossel__animation--active {
-  display: block !important;
-  animation: carouselAnimation-0 0.5s forwards;
-}
-@keyframes carouselAnimation-0 {
-  from { transform: translateX(0%); }
-  to { transform: translateX(-100%); }
-}
-.carrossel__animation--next {
-  display: block;
-  position: absolute;
-  left: 0;
-  top: 0;
-  animation: carouselAnimation-1 0.5s forwards;
-}
-@keyframes carouselAnimation-1 {
-  from { transform: translateX(100%); }
-  to { transform: translateX(0%); }
 }
 /* section */
 .destaques {
@@ -401,7 +439,6 @@
 <body>
   <div id="body-scroll">
     <main>
-      <span id="inicio"></span>
       <!-- Carrossel -->
       <div class="carrossel" id="inicio">
         <a href="#destaques" class="carrossel__arrow">↓</a>
@@ -413,36 +450,130 @@
       <!-- Sobre -->
       <section class="max__width sobre" id="sobre">
         <div class="tab" id="m-tab">
-          <div class="tab-container" id="m-tab-container"></div>
+          <div class="tab-container" id="m-tab-container">
+            <!-- Stuchi & Leite -->
+            <div class="tab-item" title="Stuchi & Leite" hash-value="stuchi-e-leite" id="0">
+              <div class="tab__col--1">
+                <div class="tab__descricao">
+                  <p>O escritório nasceu da parceria entre <strong class="text--light">Carlos Leite</strong> e <strong class="text--light">Fabiana Stuchi</strong>, unindo trajetórias que articulam prática profissional e vivência acadêmica, somando mais de 25 anos de experiência. O <strong class="text--light">Stuchi&Leite</strong> desenvolve soluções específicas para diferentes contextos e escalas de atuação e mantém os sócios diretamente envolvidos na criação e no desenvolvimento dos trabalhos.</p>
+
+                  <p>Desenvolvemos:</p>
+                  <p>- Projetos de arquitetura</p>
+                  <p>- Acompanhamento de obras</p>
+                  <p>- Projetos urbanos e masterplans</p>
+                  <p>- Consultorias em desenvolvimento urbano, Planos Diretores, Planos de Bairro, reestruturação urbana, desenvolvimento sustentável e afins</p>
+                  <p>- Urbanismo Social</p>
+                  <p>- Pesquisas e consultorias tanto para clientes privados quanto para o setor público.</p>
+
+
+                  <strong>Arquitetos colaboradores ontem e hoje</strong>
+                  <div class="tab__grid">
+                    <div class="tab__arquiteto">
+                      <p>Adriana Martins</p>
+                      <p>André Andreis</p>
+                      <p>Ariane D’Ándrea</p>
+                      <p>Daniela Miranda</p>
+                      <p>Danilo Bocchini</p>
+                      <p>Fabiana Granusso</p>
+                      <p>Fabiana Paiva</p>
+                      <p>Fernanda Moreira</p>
+                      <p>Giovanna Cassavia</p>
+                      <p>Francisco Costardi</p>
+                      <p>Gabriella Ferranda</p>
+                    </div>
+                    <div class="tab__arquiteto">
+                      <p>Gabriela Piazza</p>
+                      <p>Guilherme Seror</p>
+                      <p>Jaime Veja</p>
+                      <p>João Pedro Manccini</p>
+                      <p>Kelly Yamashita</p>
+                      <p>Marlon Longo</p>
+                      <p>Nathalie Signorini</p>
+                      <p>Tales Ferretti</p>
+                      <p>Thayse Portugal </p>
+                      <p>Viviane Andrade Sá</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tab__col--2">
+                <img class="tab--img" height="300" width="300" src="/assets/stuch-leite.jpg" loading="lazy" alt="Fabiana Stuchi e Carlos Leite, sócios fundadores da Stuchi & Leite">
+              </div>
+            </div>
+
+            <!-- Carlos Leite -->
+            <div class="tab-item" title="Carlos Leite" hash-value="carlos-leite" id="1">
+              <div class="tab__col--1">
+                <div class="tab__descricao">
+                  <p>Sócio fundador da <strong class="text--light">Stuchi&Leite</strong>, cursou Engenharia Agrícola e Ambiental na UFRRJ (1983–1986); graduou-se Arquiteto e Urbanista pela Escola de Belas Artes de São Paulo (1991); é Mestre (1997) e Doutor (2002) em Estruturas Ambientais Urbanas pela FAU-USP; possui pós-doutorado pela Universidade Politécnica da Califórnia em Sustainable Urban-Economic Development; é professor da Faculdade de Arquitetura e Urbanismo da Universidade Presbiteriana Mackenzie; coordena o projeto de pesquisa Instrumentos Urbanos Inovadores: Financiamento da Cidade e Urbanismo Social; é Pesquisador Visitante no Instituto de Estudos Avançados da USP (Grupo Espaços Urbanos e Saúde); foi diretor da São Paulo Urbanismo (PMSP); foi coordenador do Núcleo de Urbanismo Social do Laboratório Arq.Futuro de Cidades do Insper; e é consultor ad hoc de instituições multilaterais como BID, CAF, UNESCO e administrações públicas.</p>
+                </div>
+              </div>
+              <div class="tab__col--2">
+                <img class="tab--img" height="300" width="300" src="/assets/carlos.png" loading="lazy" alt="Carlos Leite, arquiteto e urbanista">
+
+                <a class="tab__button" href="https://www.instagram.com/carlos_leite_urbanista/" target="_blank">
+                  <p>Instagram</p>
+                  <img width="20" height="20" src="/assets/icons/arrow.svg" loading="lazy" alt="Seta">
+                </a>
+
+                <a class="tab__button" href="https://www.linkedin.com/in/carlos-leite-5408289/" target="_blank">
+                  <p>LinkedIn</p>
+                  <img width="20" height="20" src="/assets/icons/arrow.svg" loading="lazy" alt="Seta">
+                </a>
+
+                <div class="tab__fone">
+                  <a class="g-link" href="mailto:carlos@stuchileite.com">carlos@stuchileite.com</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fabiana Stuchi -->
+            <div class="tab-item" title="Fabiana Stuchi" hash-value="fabiana-stuchi" id="2">
+              <div class="tab__col--1">
+                <div class="tab__descricao">
+                  <p>Sócio fundadora da <strong class="text--light">Stuchi&Leite</strong> Projetos, é graduada em Arquitetura e Urbanismo pelo IAU-USP (1998). Mestre em Arquitetura e Urbanismo pela FAU-USP (2007), com a dissertação “Habitat: Um olhar moderno sobre os anos 50 em São Paulo”.  Atuou de forma independente em diversas parcerias, com destaque para coordenação de projetos complexos e de grande porte no escritório Piratininga Arquitetos Associados e Paulo Mendes da Rocha. </p>
+
+                  <p>Lidera o time do escritório, à frente dos projetos de distintas escalas e programas – residenciais, comerciais, educacionais, institucional, corporativos, habitacionais e urbanísticos; e é professora do Curso de Arquitetura e Urbanismo da Faap, desde 2016.</p>
+                </div>
+              </div>
+              <div class="tab__col--2">
+                <img class="tab--img" height="300" width="300" src="/assets/fabiana.jpeg" loading="lazy" alt="Fabiana Stuchi, arquiteta e urbanista">
+                <div class="tab__fone">
+                  <a href="https://wa.me/5511982802740" class="g-link" target="_blank">+55 11 98280-2740</a>
+                  <a href="mailto:fabiana@stuchileite.com" class="g-link" target="_blank">fabiana@stuchileite.com</a>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
       <!-- Parcerias -->
       <section class="parcerias" id="parcerias">
         <div class="parcerias__slider">
-          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/AIAT_LOGO.png" loading="lazy" alt="Parcerias">
-          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/BID.svg" loading="lazy" alt="Parcerias">
-          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/CAF.svg" loading="lazy" alt="Parcerias">
-          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/CITAS.svg" loading="lazy" alt="Parcerias">
-          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/DOS_CAMPOS_LOGO.png" loading="lazy" alt="Parcerias">
-          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/FAPESP.svg" loading="lazy" alt="Parcerias">
-          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/FIOCRUZ.svg" loading="lazy" alt="Parcerias">
-          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/FIPE_LOGO.jpg" loading="lazy" alt="Parcerias">
-          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/GOVERNO_SP_LOGO.png" loading="lazy" alt="Parcerias">
-          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/MANANCIAIS_SP_LOGO.jpg" loading="lazy" alt="Parcerias">
-          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/MINISTERIO_CIDADES_LOGO.png" loading="lazy" alt="Parcerias">
-          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/MOGI_LOGO.png" loading="lazy" alt="Parcerias">
-          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/MRV_LOGO.jpg" loading="lazy" alt="Parcerias">
-          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/NOVA_FRIBURGO_LOGO.png" loading="lazy" alt="Parcerias">
-          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/ODEBRECHT.svg" loading="lazy" alt="Parcerias">
-          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/PIRACICABA_LOGO.png" loading="lazy" alt="Parcerias">
-          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/PORTO.svg" loading="lazy" alt="Parcerias">
-          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/SALVADOR_LOGO.png" loading="lazy" alt="Parcerias">
-          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/sao_paulo_logo.png" loading="lazy" alt="Parcerias">
-          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/TIDE.svg" loading="lazy" alt="Parcerias">
-          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/UNESCO.svg" loading="lazy" alt="Parcerias">
-          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/URBAN_LOGO.png" loading="lazy" alt="Parcerias">
-          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/VIRACOPOS_LOGO.png" loading="lazy" alt="Parcerias">
+          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/AIAT_LOGO.png" loading="lazy" alt="AIAT - Associação da Indústria Imobiliária de Alphaville, Tamboré e Região">
+          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/BID.svg" loading="lazy" alt="BID - Banco Interamericano de Desenvolvimento">
+          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/CAF.svg" loading="lazy" alt="CAF - Banco de Desenvolvimento da América Latina e Caribe">
+          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/CITAS.svg" loading="lazy" alt="Citas">
+          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/DOS_CAMPOS_LOGO.png" loading="lazy" alt="Prefeitura de São José dos Campos">
+          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/FAPESP.svg" loading="lazy" alt="FAPESP">
+          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/FIOCRUZ.svg" loading="lazy" alt="Fiocruz">
+          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/FIPE_LOGO.jpg" loading="lazy" alt="FIPE">
+          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/GOVERNO_SP_LOGO.png" loading="lazy" alt="Governo do Estado de São Paulo">
+          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/MANANCIAIS_SP_LOGO.jpg" loading="lazy" alt="Prefeitura de São Paulo - Secretaria do Programa Mananciais">
+          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/MINISTERIO_CIDADES_LOGO.png" loading="lazy" alt="Ministério das Cidades">
+          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/MOGI_LOGO.png" loading="lazy" alt="Prefeitura de Mogi das Cruzes">
+          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/MRV_LOGO.jpg" loading="lazy" alt="MRV">
+          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/NOVA_FRIBURGO_LOGO.png" loading="lazy" alt="Prefeitura de Nova Friburgo">
+          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/ODEBRECHT.svg" loading="lazy" alt="Odebrecht">
+          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/PIRACICABA_LOGO.png" loading="lazy" alt="Prefeitura de Piracicaba">
+          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/PORTO.svg" loading="lazy" alt="Porto">
+          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/SALVADOR_LOGO.png" loading="lazy" alt="Prefeitura de Salvador">
+          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/sao_paulo_logo.png" loading="lazy" alt="Prefeitura de São Paulo">
+          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/TIDE.svg" loading="lazy" alt="Fundação Tide Setubal">
+          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/UNESCO.svg" loading="lazy" alt="UNESCO">
+          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/URBAN_LOGO.png" loading="lazy" alt="Urban Systems">
+          <img class="parceiras__img" imageSlider width="700" height="400" src="/assets/parcerias/VIRACOPOS_LOGO.png" loading="lazy" alt="Aeroportos Brasil Viracopos">
         </div>
       </section>
     </main>
@@ -454,8 +585,6 @@ import {
   attributesNames,
   tabsIdsSections,
   hash_stuchieleite,
-  hash_carlos,
-  hash_fabiana,
 } from '/constants/constants.js'
 import { openPopup } from '/components/popup.js'
 import { data_projetos } from '/datas/data_projects.js'
@@ -475,8 +604,8 @@ let tabAtivaIndex = 0
 let carousel_index = 0
 let carousel_intervalo = null
 let carousel_timeout = null
-let carousel_blockClick = false
-let carousel_blockClickSetTimeout = null
+let carousel_visiveis = [] // Seções na tela agora: a ativa e, durante uma troca, as que estão entrando ou saindo
+let carousel_finishTimeout = null
 let carousel_animationTime = 500
 const data_carousel = [
   {
@@ -530,106 +659,11 @@ const destaquesSelecionados = [
     imageName: 'fig_03_foto_residencia_iracia.jpg'
   },
 ]
-const tabsDatas = [
-  {
-    // Stuchi & Leite
-    title: 'Stuchi & Leite',
-    hash: hash_stuchieleite,
-    tab__descricao: `
-        <p>O escritório nasceu da parceria entre <strong class="text--light">Carlos Leite</strong> e <strong class="text--light">Fabiana Stuchi</strong>, unindo trajetórias que articulam prática profissional e vivência acadêmica, somando mais de 25 anos de experiência. O <strong class="text--light">Stuchi&Leite</strong> desenvolve soluções específicas para diferentes contextos e escalas de atuação e mantém os sócios diretamente envolvidos na criação e no desenvolvimento dos trabalhos.</p>
-
-        <p>Desenvolvemos:</p>
-        <p>- Projetos de arquitetura</p>
-        <p>- Acompanhamento de obras</p>
-        <p>- Projetos urbanos e masterplans</p>
-        <p>- Consultorias em desenvolvimento urbano, Planos Diretores, Planos de Bairro, reestruturação urbana, desenvolvimento sustentável e afins</p>
-        <p>- Urbanismo Social</p>
-        <p>- Pesquisas e consultorias tanto para clientes privados quanto para o setor público.</p>
-
-
-        <strong>Arquitetos colaboradores ontem e hoje</strong>
-        <div class="tab__grid">
-          <div class="tab__arquiteto">
-            <p>Adriana Martins</p>
-            <p>André Andreis</p>
-            <p>Ariane D’Ándrea</p>
-            <p>Daniela Miranda</p>
-            <p>Danilo Bocchini</p>
-            <p>Fabiana Granusso</p>
-            <p>Fabiana Paiva</p>
-            <p>Fernanda Moreira</p>
-            <p>Giovanna Cassavia</p>
-            <p>Francisco Costardi</p>
-            <p>Gabriella Ferranda</p>
-          </div>
-          <div class="tab__arquiteto">
-            <p>Gabriela Piazza</p>
-            <p>Guilherme Seror</p>
-            <p>Jaime Veja</p>
-            <p>João Pedro Manccini</p>
-            <p>Kelly Yamashita</p>
-            <p>Marlon Longo</p>
-            <p>Nathalie Signorini</p>
-            <p>Tales Ferretti</p>
-            <p>Thayse Portugal </p>
-            <p>Viviane Andrade Sá</p>
-          </div>
-        </div>
-    `,
-    tabCol_2: `
-      <img class="tab--img" height="300" width="300" src="/assets/stuch-leite.jpg" loading="lazy" alt="">
-    `
-  },
-  {
-    // Carlos Leite
-    title: 'Carlos Leite',
-    hash: hash_carlos,
-    tab__descricao: `
-      <p>Sócio fundador da <strong class="text--light">Stuchi&Leite</strong>, cursou Engenharia Agrícola e Ambiental na UFRRJ (1983–1986); graduou-se Arquiteto e Urbanista pela Escola de Belas Artes de São Paulo (1991); é Mestre (1997) e Doutor (2002) em Estruturas Ambientais Urbanas pela FAU-USP; possui pós-doutorado pela Universidade Politécnica da Califórnia em Sustainable Urban-Economic Development; é professor da Faculdade de Arquitetura e Urbanismo da Universidade Presbiteriana Mackenzie; coordena o projeto de pesquisa Instrumentos Urbanos Inovadores: Financiamento da Cidade e Urbanismo Social; é Pesquisador Visitante no Instituto de Estudos Avançados da USP (Grupo Espaços Urbanos e Saúde); foi diretor da São Paulo Urbanismo (PMSP); foi coordenador do Núcleo de Urbanismo Social do Laboratório Arq.Futuro de Cidades do Insper; e é consultor ad hoc de instituições multilaterais como BID, CAF, UNESCO e administrações públicas.</p>`,
-      tabCol_2: `
-        <img class="tab--img" height="300" width="300" src="/assets/carlos.png" loading="lazy" alt="">
-
-          <a class="tab__button" href="https://www.instagram.com/carlos_leite_urbanista/" target="_blank">
-            <p>Instagram</p>
-            <img width="20" height="20" src="/assets/icons/arrow.svg" loading="lazy" alt="Seta">
-          </a>
-
-          <a class="tab__button" href="https://www.linkedin.com/in/carlos-leite-5408289/" target="_blank">
-            <p>LinkedIn</p>
-            <img width="20" height="20" src="/assets/icons/arrow.svg" loading="lazy" alt="Seta">
-          </a>
-
-          <div class="tab__fone">
-            <a class="g-link" href="mailto:carlos@stuchileite.com">carlos@stuchileite.com</a>
-          </div>
-      `,
-  },
-  {
-    // Fabiana Stuchi
-    title: 'Fabiana Stuchi',
-    hash: hash_fabiana,
-    tab__descricao: `
-        <p>Sócio fundadora da <strong class="text--light">Stuchi&Leite</strong> Projetos, é graduada em Arquitetura e Urbanismo pelo IAU-USP (1998). Mestre em Arquitetura e Urbanismo pela FAU-USP (2007), com a dissertação “Habitat: Um olhar moderno sobre os anos 50 em São Paulo”.  Atuou de forma independente em diversas parcerias, com destaque para coordenação de projetos complexos e de grande porte no escritório Piratininga Arquitetos Associados e Paulo Mendes da Rocha. </p>
-
-        <p>Lidera o time do escritório, à frente dos projetos de distintas escalas e programas – residenciais, comerciais, educacionais, institucional, corporativos, habitacionais e urbanísticos; e é professora do Curso de Arquitetura e Urbanismo da Faap, desde 2016.</p>
-      `,
-      tabCol_2: `
-        <img class="tab--img" height="300" width="300" src="/assets/fabiana.jpeg" loading="lazy" alt="">
-          <div class="tab__fone">
-            <a href="https://wa.me/5511982802740" class="g-link" target="_blank">+55 11 98280-2740</a>
-            <a href="mailto:fabiana@stuchileite.com" class="g-link" target="_blank">fabiana@stuchileite.com</a>
-          </div>
-        </div>
-      `
-  },
-
-]
 
 
 
 // ===== ONMOUNTED =====
 document.addEventListener('DOMContentLoaded', () => {
-  tabsHTML()
   destaque_init()
   sobre_init()
   parceiros()
@@ -664,32 +698,17 @@ document.addEventListener('DOMContentLoaded', () => {
 // ===== METHODS =====
 const takeUrlHash = () => location.hash.slice(1)
 
-const tabsHTML = () => {
-  const container = document.getElementById('m-tab-container')
-
-  const htmlFromTabs = tabsDatas.map((obj, index) =>
-    `
-      <div class="tab-item" title="${obj.title}" hash-value="${obj.hash}" id="${index}">
-        <div class="tab__col--1">
-          <div class="tab__descricao">${obj.tab__descricao}</div>
-        </div>
-        <div class="tab__col--2">
-          ${obj.tabCol_2}
-        </div>
-      </div>
-    `
-  ).join('')
-
-  container.innerHTML = htmlFromTabs
-}
-
 const carousel = () => {
   carousel_createHtmlImages() // Cria o html de todas as imagens do carrossel
   carousel_createHtmlButtons() // Cria os botões para o usuário alterar a visualização manualmente
+  carousel_addSwipe() // Permite trocar a imagem arrastando com o dedo no celular
   carousel_start() // Adiciona todas as animações e eventos necessários para o carrossel funcionar
 }
 
-const carousel_start = () => carousel_intervalo = setInterval(carousel_slide, 3000);
+const carousel_start = () => {
+  clearInterval(carousel_intervalo) // Garante que nunca existam dois intervalos rodando juntos
+  carousel_intervalo = setInterval(carousel_slide, 3000)
+}
 
 const carousel_createHtmlImages = () => {
 
@@ -699,43 +718,90 @@ const carousel_createHtmlImages = () => {
     if (!projeto) return
 
     const carrosselSection = document.createElement('div')
-    const imageThumbPath = `/assets/${projeto.imagesPaths.find(img => img.includes(obj.imageName))}`
+    const imagemOriginal = `/assets/${projeto.imagesPaths.find(img => img.includes(obj.imageName))}`
+    // Versão reduzida (2400px de largura) em /assets/carrossel/otimizadas, com o mesmo nome do arquivo.
+    // Se não existir (ex.: imagem nova no carrossel sem versão reduzida), usa a original.
+    const imagemCarrossel = `/assets/carrossel/otimizadas/${obj.imageName}`
     carrosselSection.className = 'carrossel__section'
     carrosselSection.setAttribute(attributesNames.projectId, projeto.id)
     carrosselSection.setAttribute('carousel-section-index', index) // Adiciona index para todas as imagens do carrossel
 
     carrosselSection.innerHTML = `
       <p class="carrossel__title">${projeto.title}</p>
-      <img class="carrossel__img" height="500" width="1200" src="${imageThumbPath}" alt="Imagem do carrossel">
+      <img class="carrossel__img" height="500" width="1200" src="${imagemCarrossel}" decoding="async" alt="${projeto.title}">
     `
+    carrosselSection.querySelector('img').addEventListener('error', (event) => {
+      event.target.src = imagemOriginal
+    }, { once: true })
 
     carrosselSection.addEventListener('click', (event) => openPopup(data_projetos, event))
     carousel_container?.append(carrosselSection)
   })
 
-  document.querySelector(`[carousel-section-index="${carousel_index}"]`)?.classList.add('carrossel__section--ativa') // Define qual a primeira imagem a estar ativa no carrossel
-
+  // Define qual a primeira imagem a estar ativa no carrossel
+  const primeira = carousel_getSection(carousel_index)
+  primeira?.classList.add('carrossel__section--ativa')
+  carousel_visiveis = primeira ? [primeira] : []
 }
 
-const carousel_slide = () => {
-  carousel_blockClick = true
-  carousel_index = carousel_index === data_carousel.length - 1 ? 0 : carousel_index += 1
-  
-  const imagemAtiva = document.querySelector('.carrossel__section--ativa')
-  imagemAtiva?.classList.add('carrossel__animation--active')
-  
-  const nextToBeActivated = document.querySelector(`[carousel-section-index="${carousel_index}"]`)
-  nextToBeActivated?.classList.add('carrossel__animation--next')
-  
+const carousel_getSection = (index) => document.querySelector(`[carousel-section-index="${index}"]`)
+
+// Posição horizontal da seção neste instante, em % da largura dela
+// (0 = no centro, 100 = fora à direita, -100 = fora à esquerda). Lê a posição real,
+// então funciona também no meio de uma animação.
+const carousel_posicaoAtual = (section) => {
+  const largura = section.offsetWidth
+  if (!largura) return 0
+  return new DOMMatrixReadOnly(getComputedStyle(section).transform).m41 / largura * 100
+}
+
+// Leva o carrossel até a imagem `novoIndex` partindo de onde as imagens estão agora.
+// As imagens se movem juntas, como uma faixa: se uma troca estava no meio, ela
+// continua do ponto em que parou, sem pulo.
+const carousel_goTo = (novoIndex) => {
+  const alvo = carousel_getSection(novoIndex)
+  if (!alvo) return
+
+  // Lê onde cada imagem visível está antes de parar as animações
+  const posicoes = new Map(carousel_visiveis.map(section => [section, carousel_posicaoAtual(section)]))
+
+  // Se a imagem pedida não está na tela, ela entra colada à direita da que está mais à direita.
+  // Se ela já está na tela (ex.: era a que estava saindo), volta de onde está.
+  if (!posicoes.has(alvo)) posicoes.set(alvo, Math.max(-100, ...posicoes.values()) + 100)
+
+  const deslocamento = -posicoes.get(alvo) // Quanto a faixa anda para a imagem pedida chegar ao centro
+
+  clearTimeout(carousel_finishTimeout)
+  carousel_index = novoIndex
   carousel_changeSelectedButton()
-  
-  setTimeout(() => {
-    imagemAtiva?.classList.remove('carrossel__animation--active', 'carrossel__section--ativa')
-    nextToBeActivated?.classList.remove('carrossel__animation--next')
-    nextToBeActivated?.classList.add('carrossel__section--ativa')
-    carousel_blockClick = false
-  }, carousel_animationTime);
+  carousel_visiveis = [...posicoes.keys()]
+
+  posicoes.forEach((inicio, section) => {
+    section.getAnimations().forEach(animacao => animacao.cancel())
+    section.style.transform = '' // Tira a posição deixada pelo arraste com o dedo (a animação assume daqui)
+    section.classList.add('carrossel__section--ativa')
+    section.animate(
+      [{ transform: `translateX(${inicio}%)` }, { transform: `translateX(${inicio + deslocamento}%)` }],
+      { duration: carousel_animationTime, easing: 'ease', fill: 'forwards' }
+    )
+  })
+
+  // Espera um pouco mais que a animação, porque ela só começa no frame seguinte.
+  // Com `fill: 'forwards'` as imagens ficam paradas na posição final até a limpeza.
+  carousel_finishTimeout = setTimeout(() => carousel_finish(alvo), carousel_animationTime + 100)
 }
+
+// Fim da troca: só a imagem pedida continua na tela, sem animação pendurada
+const carousel_finish = (alvo) => {
+  carousel_visiveis.forEach(section => {
+    section.getAnimations().forEach(animacao => animacao.cancel())
+    section.style.transform = ''
+    if (section !== alvo) section.classList.remove('carrossel__section--ativa')
+  })
+  carousel_visiveis = [alvo]
+}
+
+const carousel_slide = () => carousel_goTo(carousel_index === data_carousel.length - 1 ? 0 : carousel_index + 1)
 
 const carousel_changeSelectedButton = () => {
   document.querySelector('.carrossel__button--ativa')?.classList.remove('carrossel__button--ativa')
@@ -743,29 +809,195 @@ const carousel_changeSelectedButton = () => {
 }
 
 const carousel_selectOnClick = (event) => {
-  if (carousel_blockClick) return
-  
-  carousel_blockClick = true
-  const index = Number(event.target.getAttribute('carousel-button-index'))
+  const index = Number(event.currentTarget.getAttribute('carousel-button-index'))
 
-  if (index === carousel_index) { // Se clicou no botão da imagem atual, não faz nada e libera o clique
-    carousel_blockClick = false
-    return
-  }
+  if (index === carousel_index) return // Clicou no botão da imagem atual, não faz nada
 
-  carousel_index = index - 1
-
-  carousel_timeout = setTimeout(carousel_start, 5000);
-
-  carousel_slide()
-
+  // Para o automático ANTES de agendar o reinício. Na ordem inversa, o clearTimeout
+  // cancelava o próprio reinício e o carrossel parava de passar sozinho para sempre.
   clearInterval(carousel_intervalo)
   clearTimeout(carousel_timeout)
-  clearTimeout(carousel_blockClickSetTimeout)
 
-  carousel_blockClickSetTimeout = setTimeout(() => {
-    carousel_blockClick = false
-  }, carousel_animationTime);
+  carousel_goTo(index) // Funciona mesmo no meio de uma troca: continua de onde as imagens estão
+
+  carousel_timeout = setTimeout(carousel_start, 5000)
+}
+
+// ===== Arrastar com o dedo (celular e tablet) =====
+// Só reage a toque (pointerType 'touch'); no computador com mouse nada muda.
+// O CSS `touch-action: pan-y` no .carrossel deixa a rolagem vertical da página com o navegador
+// e entrega os movimentos horizontais para cá.
+let carousel_toque = null // Toque em andamento: { id, origemX, inicioX, inicioY, scrollInicial, direcao, arrastando, base, largura, amostras }
+let carousel_fimDoArraste = 0 // Quando o último arraste terminou (o clique logo depois não deve abrir o popup)
+// px que o dedo anda antes de decidir se é arraste. Fica acima da folga que o navegador usa para decidir
+// se é rolagem (~10-15px): assim, se for rolagem, o navegador assume primeiro e o carrossel nem se mexe.
+const carousel_distanciaMinima = 16
+const carousel_proporcaoHorizontal = 1.5 // Só é arraste se o movimento for 1,5x mais horizontal que vertical (ângulo < ~34°)
+const carousel_limiteTroca = 20 // % da largura arrastada para trocar de imagem ao soltar devagar
+const carousel_velocidadeTroca = 0.3 // px/ms: um "peteleco" rápido troca mesmo com pouca distância...
+const carousel_distanciaPeteleco = 30 // ...desde que o dedo tenha andado pelo menos isso na horizontal
+
+const carousel_vizinho = (passo, de = carousel_index) => (de + passo + data_carousel.length) % data_carousel.length
+const carousel_indexDe = (section) => Number(section.getAttribute('carousel-section-index'))
+
+const carousel_addSwipe = () => {
+  carousel_container.addEventListener('pointerdown', carousel_onPointerDown)
+  carousel_container.addEventListener('pointermove', carousel_onPointerMove)
+  carousel_container.addEventListener('pointerup', carousel_onPointerUp)
+  // pointercancel = o navegador assumiu o gesto (normalmente para rolar a página): nunca troca de imagem
+  carousel_container.addEventListener('pointercancel', carousel_onPointerUp)
+
+  // Depois de um arraste o dedo solta em cima da imagem: isso não pode abrir o popup do projeto.
+  // Só bloqueia o clique que vem logo em seguida (até 400ms), para nunca engolir um clique de
+  // verdade depois (mouse num notebook com tela de toque, Enter numa bolinha etc.)
+  carousel_container.addEventListener('click', (event) => {
+    if (performance.now() - carousel_fimDoArraste > 400) return
+    carousel_fimDoArraste = 0
+    event.stopPropagation()
+    event.preventDefault()
+  }, true)
+}
+
+// Posição de rolagem da página (o site rola dentro de #body-scroll)
+const carousel_scrollDaPagina = () => (document.getElementById('body-scroll')?.scrollTop ?? 0) + window.scrollY
+const carousel_paginaRolou = (toque) => Math.abs(carousel_scrollDaPagina() - toque.scrollInicial) > 1
+
+const carousel_onPointerDown = (event) => {
+  if (event.pointerType !== 'touch' || !event.isPrimary) return
+  carousel_toque = {
+    id: event.pointerId,
+    origemX: event.clientX,
+    inicioX: event.clientX,
+    inicioY: event.clientY,
+    scrollInicial: carousel_scrollDaPagina(),
+    direcao: null, // null enquanto não decidiu; depois 'horizontal' (arraste) ou 'vertical' (rolagem)
+    arrastando: false,
+  }
+}
+
+// O gesto virou rolagem depois de já ter começado a arrastar: devolve a imagem para o lugar
+const carousel_cancelDrag = (toque) => {
+  toque.direcao = 'vertical'
+  if (!toque.arrastando) return
+  toque.arrastando = false
+  carousel_goTo(carousel_indexDe(toque.ancora))
+  carousel_timeout = setTimeout(carousel_start, 5000)
+}
+
+// Começo do arraste: para o automático e "congela" as imagens onde estão (mesmo no meio de uma troca).
+// A imagem mais perto do centro vira a "âncora" do arraste, e a anterior e a próxima dela ficam
+// prontas dos lados para aparecerem enquanto o dedo arrasta.
+const carousel_startDrag = () => {
+  clearInterval(carousel_intervalo)
+  clearTimeout(carousel_timeout)
+  clearTimeout(carousel_finishTimeout)
+
+  const base = new Map(carousel_visiveis.map(section => [section, carousel_posicaoAtual(section)]))
+  const atual = carousel_getSection(carousel_index)
+  if (atual && !base.has(atual)) base.set(atual, 0)
+  if (!base.size) return false
+
+  // No meio de uma troca automática, a âncora é a imagem que mais aparece naquele instante
+  const [ancora, posicaoAncora] = [...base].reduce((maisPerto, item) =>
+    Math.abs(item[1]) < Math.abs(maisPerto[1]) ? item : maisPerto)
+
+  ;[[-1, -100], [1, 100]].forEach(([passo, lado]) => {
+    const vizinha = carousel_getSection(carousel_vizinho(passo, carousel_indexDe(ancora)))
+    if (vizinha && !base.has(vizinha)) base.set(vizinha, posicaoAncora + lado)
+  })
+
+  base.forEach((posicao, section) => {
+    section.getAnimations().forEach(animacao => animacao.cancel())
+    section.classList.add('carrossel__section--ativa')
+    section.style.transform = `translateX(${posicao}%)`
+  })
+
+  carousel_visiveis = [...base.keys()]
+  Object.assign(carousel_toque, { arrastando: true, base, ancora, largura: carousel_container.offsetWidth, amostras: [] })
+  return true
+}
+
+// Imagem logo ao lado da âncora na faixa (lado 1 = à direita, -1 = à esquerda)
+const carousel_vizinhaNaFaixa = (toque, lado) => {
+  const posicaoAncora = toque.base.get(toque.ancora)
+  let vizinha = toque.ancora
+  let distancia = Infinity
+  toque.base.forEach((posicao, section) => {
+    const d = (posicao - posicaoAncora) * lado
+    if (d > 0 && d < distancia) { vizinha = section; distancia = d }
+  })
+  return vizinha
+}
+
+const carousel_onPointerMove = (event) => {
+  const toque = carousel_toque
+  if (!toque || event.pointerId !== toque.id || toque.direcao === 'vertical') return
+
+  // Se a página rolou durante o gesto, é rolagem: o carrossel não participa
+  if (carousel_paginaRolou(toque)) return carousel_cancelDrag(toque)
+
+  if (!toque.direcao) {
+    const dx = Math.abs(event.clientX - toque.inicioX)
+    const dy = Math.abs(event.clientY - toque.inicioY)
+    const horizontal = dx >= carousel_distanciaMinima && dx >= dy * carousel_proporcaoHorizontal
+
+    if (!horizontal) {
+      // Andou o suficiente sem ser claramente horizontal: é rolagem até o dedo soltar
+      if (Math.hypot(dx, dy) >= carousel_distanciaMinima) toque.direcao = 'vertical'
+      return // Senão ainda pode ser um toque simples
+    }
+
+    toque.direcao = 'horizontal'
+    if (!carousel_startDrag()) return (toque.direcao = 'vertical') // Sem imagens no carrossel: não há o que arrastar
+    carousel_container.setPointerCapture(event.pointerId) // Continua recebendo o movimento mesmo se o dedo sair do carrossel
+    toque.inicioX = event.clientX // As imagens passam a seguir o dedo a partir daqui, sem pulo
+  }
+
+  const deslocamento = (event.clientX - toque.inicioX) / toque.largura * 100
+  toque.base.forEach((posicao, section) => {
+    section.style.transform = `translateX(${posicao + deslocamento}%)`
+  })
+
+  // Guarda os últimos ~100ms de movimento para medir a velocidade ao soltar
+  toque.amostras.push({ x: event.clientX, y: event.clientY, t: event.timeStamp })
+  while (toque.amostras.length > 2 && event.timeStamp - toque.amostras[0].t > 100) toque.amostras.shift()
+}
+
+const carousel_onPointerUp = (event) => {
+  const toque = carousel_toque
+  if (!toque || event.pointerId !== toque.id) return
+  carousel_toque = null
+  if (!toque.arrastando) return // Foi só um toque: o clique segue normal e abre o popup
+
+  carousel_fimDoArraste = performance.now()
+
+  const primeira = toque.amostras[0]
+  const ultima = toque.amostras.at(-1)
+  const tempo = primeira && ultima ? ultima.t - primeira.t : 0
+  const velocidadeX = tempo > 0 ? (ultima.x - primeira.x) / tempo : 0
+  const velocidadeY = tempo > 0 ? (ultima.y - primeira.y) / tempo : 0
+  const distanciaX = ultima ? Math.abs(ultima.x - toque.origemX) : 0
+  // Quanto o dedo arrastou a faixa, em % da largura (negativo = para a esquerda)
+  const arrastado = carousel_posicaoAtual(toque.ancora) - toque.base.get(toque.ancora)
+
+  // Peteleco: rápido, claramente horizontal e com distância mínima
+  const peteleco = Math.abs(velocidadeX) >= carousel_velocidadeTroca
+    && Math.abs(velocidadeX) >= Math.abs(velocidadeY) * carousel_proporcaoHorizontal
+    && distanciaX >= carousel_distanciaPeteleco
+
+  // Se o navegador cancelou o gesto (foi rolar a página) ou a página rolou, nunca troca.
+  // Peteleco decide pela direção do movimento; arraste devagar decide pela distância arrastada.
+  // Arrastar para a esquerda traz a imagem da direita, e vice-versa. Se não passou de nenhum
+  // dos dois, a âncora volta para o centro.
+  let destino = toque.ancora
+  if (event.type === 'pointercancel' || carousel_paginaRolou(toque)) destino = toque.ancora
+  else if (peteleco) destino = carousel_vizinhaNaFaixa(toque, velocidadeX < 0 ? 1 : -1)
+  else if (arrastado <= -carousel_limiteTroca) destino = carousel_vizinhaNaFaixa(toque, 1)
+  else if (arrastado >= carousel_limiteTroca) destino = carousel_vizinhaNaFaixa(toque, -1)
+
+  carousel_goTo(carousel_indexDe(destino)) // Continua do ponto onde o dedo soltou, sem pulo
+
+  carousel_timeout = setTimeout(carousel_start, 5000)
 }
 
 const carousel_createHtmlButtons = () => {
@@ -811,7 +1043,7 @@ const destaque_init = () => {
     elDiv.setAttribute(attributesNames.projectId, projeto.id)
     elDiv.innerHTML = `
       <div class="g-hover g-hover__line-height">${projeto.title}</div>
-      <img class="destaques__img" width="300" height="300" loading="lazy" src="${imageThumbPath}" alt="">
+      <img class="destaques__img" width="300" height="300" loading="lazy" src="${imageThumbPath}" alt="${projeto.title}">
     `
     elDiv?.addEventListener('click', (event) => openPopup(data_projetos, event))
     
